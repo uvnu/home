@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="sv" data-level="low" data-place="[&quot;Husum&quot;,&quot;Örnsköldsvik, Västernorrlands län&quot;,63.33,19.17,0,0,&quot;husum&quot;]">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UV-index Husum idag – uv.nu</title>
+<meta name="description" content="UV-index Husum just nu, timme för timme och sju dagar framåt. En klar dag når UV-index 3 från början av maj till slutet av augusti, som högst omkring 5.">
+<meta name="google-site-verification" content="NYfVSMf92J9HDPVUmAjLgO_eFnYa5NBCH3rwhkBCeB4" />
+<link rel="canonical" href="https://uv.nu/husum/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="uv.nu">
+<meta property="og:title" content="UV-index Husum idag – uv.nu">
+<meta property="og:description" content="UV-index Husum just nu, timme för timme och sju dagar framåt. En klar dag når UV-index 3 från början av maj till slutet av augusti, som högst omkring 5.">
+<meta property="og:url" content="https://uv.nu/husum/">
+<meta property="og:image" content="https://uv.nu/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="uv.nu">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preload" href="../font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+<style>@font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; font-display: swap; src: url(../font.woff2) format("woff2"); }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; font-display: swap; src: url(../font-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF; }
+@property --ground { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --horizon { syntax: "<color>"; inherits: true; initial-value: #fff; }
+/* Flat colour while there is UV. Winter light and night get a horizon instead. */
+:root { color-scheme: light; --ground: #fff; --horizon: #fff; --ink: #111; }
+[data-level="moderate"] { --ground: #ffd640; --horizon: #ffd640; }
+[data-level="high"] { --ground: #ff9a3c; --horizon: #ff9a3c; }
+[data-level="very-high"] { --ground: #ff6250; --horizon: #ff6250; }
+[data-level="extreme"] { --ground: #b795ff; --horizon: #b795ff; }
+[data-level="winter"] { --ground: #f3f5f6; --horizon: #c3d2df; --ink: #15222e; }
+[data-level="night"] { --ground: #0b0f1f; --horizon: #2a3560; --ink: #e8ebf7; }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html { background: var(--horizon); }
+body { min-height: 100dvh; display: flex; flex-direction: column; background: linear-gradient(var(--ground) 35%, var(--horizon)); color: var(--ink); font: 17px/1.4 "Familjen Grotesk", system-ui, sans-serif; transition: --ground .6s, --horizon .6s, color .6s; overflow-x: clip; }
+button, input { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.site { flex: 1; display: flex; flex-direction: column; padding: 28px clamp(20px, 4vw, 56px) 20px; }
+header { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.logo { font-size: 22px; font-weight: 600; letter-spacing: -.03em; color: inherit; text-decoration: none; }
+.locate { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; }
+.locate svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.link { padding: 0 0 2px; text-decoration: underline; text-underline-offset: 4px; }
+[aria-busy="true"] .facts, [aria-busy="true"] .number, [aria-busy="true"] .day, [aria-busy="true"] .week { opacity: .35; }
+.locate:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.tools { display: flex; align-items: center; gap: 24px; }
+.flag { width: 44px; height: 44px; margin-right: -9px; padding: 0; display: grid; place-items: center; }
+.flag svg { width: 26px; height: 18px; border-radius: 2px; box-shadow: 0 0 0 1px rgb(0 0 0 / .25); }
+.notice { font-size: 15px; text-align: right; }
+
+.search { position: relative; }
+.field { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid currentColor; cursor: text; }
+.field:focus-within { box-shadow: 0 2px 0 currentColor; }
+.field input { flex: 1; width: 100%; height: 1.4em; padding: 0; outline: 0; font-size: clamp(34px, min(4.6vw, 62vw / var(--chars)), 66px); font-weight: 600; letter-spacing: -.04em; text-overflow: ellipsis; }
+.field input::placeholder { color: inherit; opacity: .45; }
+.field input::-webkit-search-cancel-button { display: none; }
+.field svg { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.results { position: absolute; z-index: 2; top: 100%; left: 0; right: 0; }
+.results button { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%; min-height: 48px; padding: 11px 0; text-align: left; font-size: 19px; border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+.results button:hover b, .results button[aria-selected="true"] b { text-decoration: underline; text-underline-offset: 4px; }
+.results b { font-weight: 600; }
+.results small { font-size: 15px; text-align: right; }
+.results p { padding: 14px 0; }
+body:has(.results:not([hidden])) :is(.about, .day, .week) { visibility: hidden; }
+
+main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.now { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 clamp(28px, 5vw, 80px); margin: auto 0; padding: 24px 0; }
+.number { pointer-events: none; font-size: clamp(145px, min(29.75vw, 46dvh), 442px); line-height: .78; letter-spacing: -.07em; font-weight: 500; margin-left: -.045em; padding-bottom: .05em; font-variant-numeric: lining-nums; }
+h1 { font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
+.advice { font-size: clamp(20px, 1.9vw, 27px); line-height: 1.25; letter-spacing: -.015em; margin-top: 18px; text-wrap: balance; }
+.facts { display: flex; flex-wrap: wrap; gap: 14px 44px; margin-top: 18px; }
+.facts dt { font-size: 15px; }
+.facts dd { font-size: 20px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.facts button { margin-left: 12px; padding: 10px 0; margin-block: -10px; font-size: 16px; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
+
+.day { position: relative; height: clamp(120px, 20dvh, 200px); }
+.day svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.curve { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.base, .limit { stroke: currentColor; stroke-width: 1; opacity: .35; }
+.limit { stroke-dasharray: 2 5; opacity: .6; }
+.day text { fill: currentColor; font-size: 14px; }
+.dot { fill: currentColor; }
+.area { fill: currentColor; opacity: .07; }
+.stem { stroke: currentColor; stroke-width: 1; }
+.day input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.day:has(input:focus-visible) { outline: 2px solid currentColor; outline-offset: 6px; }
+.week { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 22px; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.week li { display: flex; align-items: center; gap: 10px; padding: 14px 0; }
+.week i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--level); border: 1.5px solid currentColor; }
+.week b { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.week li:first-child span { font-weight: 700; }
+
+footer { margin-top: 6px; font-size: 14px; }
+footer a { color: inherit; text-underline-offset: 3px; }
+
+
+@media (max-width: 720px) {
+  .site { padding-top: 18px; }
+  .now { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .number { font-size: clamp(150px, min(53vw, 34dvh), 300px); }
+  .week li { flex-direction: column; gap: 5px; padding: 12px 0; font-size: 15px; }
+  .week b { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Room for the values, so nothing moves when they arrive. */
+[aria-busy="true"] .number { min-width: 1.08em; }
+.advice { min-height: 1.25em; }
+.week { min-height: 57px; }
+@media (max-width: 720px) { .week { min-height: 98px; } }
+
+/* Floats over the bottom edge. The extra room below the page keeps the footer reachable without moving anything. */
+.tip { position: fixed; z-index: 3; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 20px calc(2px + env(safe-area-inset-bottom)); background: var(--horizon); border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); font-size: 15px; line-height: 1.3; }
+.tip button { min-height: 44px; padding: 0; }
+.tip p { padding: 10px 0; }
+.tip svg { width: 18px; height: 18px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+#tip-install { text-decoration: underline; text-underline-offset: 4px; }
+#tip-hide { width: 44px; margin-right: -14px; font-size: 24px; }
+.with-tip { padding-bottom: 50px; }
+
+/* Below the forecast on the place pages, and the list of all places. */
+footer { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+[data-place] main { min-height: calc(100dvh - 96px); }
+.info { padding: 56px 0 40px; display: grid; gap: 28px; }
+.info h2 { font-size: clamp(26px, 2.6vw, 38px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
+.info p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.4; max-width: 44em; text-wrap: pretty; }
+.info small { font-size: 14px; }
+.info .facts { margin-top: 0; }
+.year { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-block: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.year li { display: grid; justify-items: start; gap: 6px; padding: 14px 0; }
+.year i { width: 14px; height: 14px; border-radius: 50%; background: var(--level); border: 1.5px solid currentColor; }
+.year b { font-size: 24px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.near { list-style: none; padding: 0; margin-top: -18px; display: flex; flex-wrap: wrap; gap: 0 26px; font-size: 18px; }
+.near a { display: inline-block; padding: 10px 0; color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (max-width: 720px) { .year { grid-template-columns: repeat(6, minmax(0, 1fr)); } .info { padding-top: 40px; } }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"UV-index Husum idag – uv.nu","url":"https://uv.nu/husum/","description":"UV-index Husum just nu, timme för timme och sju dagar framåt. En klar dag når UV-index 3 från början av maj till slutet av augusti, som högst omkring 5.","inLanguage":"sv","isPartOf":{"@type":"WebSite","name":"uv.nu","url":"https://uv.nu/"},"about":{"@type":"Place","name":"Husum","geo":{"@type":"GeoCoordinates","latitude":63.33,"longitude":19.17}}}</script>
+</head>
+<body data-level="low" aria-busy="true">
+<div class="site">
+  <header>
+    <a class="logo" href="../">uv.nu</a>
+    <div class="tools"><button class="locate" id="locate" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><span id="t-locate">Min position</span></button>
+    <a class="flag" id="lang" href="../en/#husum" hreflang="en" lang="en" aria-label="Switch to English"></a></div>
+  </header>
+  <p class="notice" id="notice" role="status" hidden></p>
+  <main>
+    <section class="now">
+      <div class="number" id="number">–</div>
+      <div class="words">
+        <h1><span id="t-uv">UV-index</span> <span class="sr" id="place">Husum</span></h1>
+        <form class="search" role="search">
+          <label class="field"><input id="q" type="search" value="Husum" aria-label="Plats. Skriv för att byta." placeholder="Sök plats" autocomplete="off" spellcheck="false" enterkeyhint="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></label>
+          <div class="results" id="results" hidden></div>
+        </form>
+        <div class="about">
+          <p class="advice" id="advice"><noscript>Slå på JavaScript för att se prognosen.</noscript></p>
+          <dl class="facts">
+            <div><dt id="when">Lokal tid nu</dt><dd><span id="clock"></span><button type="button" id="reset" hidden>Visa nu</button></dd></div>
+            <div><dt id="t-peak">Högst idag</dt><dd id="peak"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="day" id="day">
+      <svg id="chart" aria-hidden="true"></svg>
+      <input id="hour" type="range" min="0" max="23" step="1">
+    </section>
+    <ol class="week" id="week"></ol>
+  </main>
+  <section class="info" id="info">
+    <h2>UV-index Husum månad för månad</h2>
+    <ol class="year"><li><i style="--level:#fff"></i><span>jan</span><b>0</b></li><li><i style="--level:#fff"></i><span>feb</span><b>0</b></li><li><i style="--level:#fff"></i><span>mar</span><b>1</b></li><li><i style="--level:#fff"></i><span>apr</span><b>2</b></li><li><i style="--level:#ffd640"></i><span>maj</span><b>4</b></li><li><i style="--level:#ffd640"></i><span>jun</span><b>5</b></li><li><i style="--level:#ffd640"></i><span>jul</span><b>5</b></li><li><i style="--level:#ffd640"></i><span>aug</span><b>4</b></li><li><i style="--level:#fff"></i><span>sep</span><b>2</b></li><li><i style="--level:#fff"></i><span>okt</span><b>1</b></li><li><i style="--level:#fff"></i><span>nov</span><b>0</b></li><li><i style="--level:#fff"></i><span>dec</span><b>0</b></li></ol>
+    <p>En klar dag når UV-index 3 från början av maj till slutet av augusti. Då behöver du skydda dig mitt på dagen. Solen är starkast i juni och juli, med UV-index omkring 5. <small>Beräknat för klar himmel mitt i månaden.</small></p>
+    <dl class="facts"><div><dt>Kommun</dt><dd>Örnsköldsvik</dd></div><div><dt>Län</dt><dd>Västernorrlands län</dd></div><div><dt>Invånare 2025</dt><dd>1 471</dd></div><div><dt>Längsta dagen</dt><dd>20 tim 32 min</dd></div><div><dt>Kortaste dagen</dt><dd>4 tim 33 min</dd></div><div><dt>Solens höjd mitt på dagen</dt><dd>3–50°</dd></div></dl>
+    <h2>Nära Husum</h2>
+    <ul class="near"><li><a href="../ornskoldsvik/">Örnsköldsvik</a></li><li><a href="../nordmaling/">Nordmaling</a></li><li><a href="../kopmanholmen/">Köpmanholmen</a></li><li><a href="../bjasta/">Bjästa</a></li><li><a href="../skuleskogen-nationalpark/">Skuleskogen nationalpark</a></li><li><a href="../hornefors/">Hörnefors</a></li><li><a href="../bredbyn/">Bredbyn</a></li><li><a href="../obbola/">Obbola</a></li><li><a href="../vannas/">Vännäs</a></li><li><a href="../holmsund/">Holmsund</a></li></ul>
+  </section>
+  <footer><a href="https://open-meteo.com/" id="t-credit">Väderdata från Open-Meteo.com</a> <a href="../orter/" id="all">Alla orter</a></footer>
+</div>
+<aside class="tip" id="tip" hidden>
+  <button type="button" id="tip-install"></button>
+  <p id="tip-ios"><span id="tip-before"></span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M8 10.5H5.5v10h13v-10H16"/></svg> <span id="tip-after"></span></p>
+  <button type="button" id="tip-hide">×</button>
+</aside>
+<script type="module" src="../app.js?v=4a5d3050"></script>
+</body>
+</html>

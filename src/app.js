@@ -1,8 +1,10 @@
 import { TEXT } from './texts.js';
 
 const $ = (id) => document.getElementById(id);
-/* A place is [Swedish name, Swedish region, latitude, longitude, English name or 0, country code or 0]. */
-const STOCKHOLM = ['Stockholm', 'Stockholms län', 59.33, 18.07, 0, 0];
+/* A place is [Swedish name, Swedish region, latitude, longitude, English name or 0, country code or 0, address of its own page or 0]. */
+const STOCKHOLM = ['Stockholm', 'Stockholms län', 59.33, 18.07, 0, 0, 0];
+/* Set on the pages that belong to one place. */
+const OWN = JSON.parse(document.documentElement.dataset.place ?? 'null');
 const FIRST = 0, LAST = 23;
 const pad = (n) => String(n).padStart(2, '0');
 const uvText = (uv) => uv === 0 ? '0' : uv.toLocaleString(t().locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -17,7 +19,7 @@ const nameOf = (p) => state.lang === 'en' && p[4] || p[0];
 const countries = new Intl.DisplayNames('en', { type: 'region' });
 const detailOf = (p) => state.lang === 'sv' ? p[1] : p[5] ? countries.of(p[5]) : p[1].replace(/s? län$/, ' County');
 const COLOURS = { night: '#0b0f1f', winter: '#f3f5f6', low: '#fff', moderate: '#ffd640', high: '#ff9a3c', 'very-high': '#ff6250', extreme: '#b795ff' };
-const state = { place: STOCKHOLM, lang: document.documentElement.lang, shown: null, day: null, loadedAt: 0 };
+const state = { place: OWN ?? STOCKHOLM, lang: document.documentElement.lang, shown: null, day: null, loadedAt: 0 };
 
 const RAD = Math.PI / 180;
 /* Sine of the sun's height. Below zero the sun is down. */
@@ -64,16 +66,19 @@ function advice(uv, hour) {
   return `${now} ${hour >= end ? t().noMore : t().protect(pad(risky[0]), pad(end))}`;
 }
 
+const onOwnPage = () => Boolean(OWN) && state.place === OWN;
+
 function setLanguage(lang) {
   state.lang = document.documentElement.lang = lang;
-  document.title = t().title;
+  if (!onOwnPage()) document.title = t().title;
   for (const [id, key] of [['t-uv', 'uv'], ['t-locate', 'locate'], ['t-peak', 'peak'], ['t-credit', 'credit'], ['reset', 'reset']]) $(id).textContent = t()[key];
   for (const [id, key] of [['q', 'searchLabel'], ['day', 'day'], ['hour', 'hour'], ['week', 'week'], ['lang', 'switchTo']]) $(id).setAttribute('aria-label', t()[key]);
   $('q').placeholder = t().search;
   $('lang').title = t().switchTo;
   $('lang').lang = t().switchLang;
   $('lang').hreflang = t().switchLang;
-  $('lang').href = new URL(lang === 'sv' ? 'en/' : './', import.meta.url);
+  $('lang').href = new URL(lang === 'en' ? './' : onOwnPage() ? `en/#${OWN[6]}` : 'en/', import.meta.url);
+  $('all').hidden = lang === 'en';
   $('lang').innerHTML = FLAGS[t().switchLang];
   $('notice').hidden = true;
   drawTip();
@@ -142,9 +147,23 @@ function showName() {
   $('q').style.setProperty('--chars', Math.max(10, name.length));
 }
 
+/* The place pages are in Swedish. In English the place opens where you are. */
+function open(place) {
+  if (state.lang === 'sv' && place[6] && !(onOwnPage() && place[6] === OWN[6])) location.href = new URL(`${place[6]}/`, import.meta.url);
+  else show(onOwnPage() && place[6] && place[6] === OWN[6] ? OWN : place);
+}
+
+/* Shows a place without a page of its own. A place page then turns into the start page. */
+function leaveOwnPage() {
+  if (!onOwnPage()) return;
+  $('info').remove();
+  history.replaceState(null, '', new URL('./', import.meta.url));
+}
+
 async function show(place) {
+  if (place !== OWN) leaveOwnPage();
   state.place = place; state.shown = null; state.forecast = null;
-  showName(); $('q').blur(); $('results').hidden = $('notice').hidden = true;
+  setLanguage(state.lang); showName(); $('q').blur(); $('results').hidden = $('notice').hidden = true;
   render();
   await load();
 }
@@ -193,7 +212,7 @@ async function searchWorld(name) {
   const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${query}`);
   if (!response.ok) throw new Error(`Place search answered ${response.status}`);
   const { results = [] } = await response.json();
-  return results.map((r) => [r.name, [r.admin1, r.country].filter(Boolean).join(', '), round2(r.latitude), round2(r.longitude), 0, 0]);
+  return results.map((r) => [r.name, [r.admin1, r.country].filter(Boolean).join(', '), round2(r.latitude), round2(r.longitude), 0, 0, 0]);
 }
 
 const round2 = (n) => Math.round(n * 100) / 100;
@@ -228,7 +247,7 @@ function drawHits(message = '') {
     const b = document.createElement('button'), name = document.createElement('b'), detail = document.createElement('small');
     b.type = 'button'; name.textContent = nameOf(p); detail.textContent = detailOf(p);
     b.setAttribute('aria-selected', i === active);
-    b.append(name, detail); b.addEventListener('click', () => show(p));
+    b.append(name, detail); b.addEventListener('click', () => open(p));
     return b;
   });
   if (message) rows.push(Object.assign(document.createElement('p'), { textContent: message }));
@@ -248,7 +267,7 @@ document.querySelector('.search').addEventListener('submit', async (e) => {
   e.preventDefault();
   const run = searchRun;
   if (!hits.length) await searching;
-  if (run === searchRun && $('q').value.trim() && hits[active]) show(hits[active]);
+  if (run === searchRun && $('q').value.trim() && hits[active]) open(hits[active]);
 });
 /* The place name is the search field: focus empties it, leaving it restores the name. */
 $('q').addEventListener('focus', () => { $('q').value = ''; hits = []; loadPlaces().catch(() => {}); });
@@ -264,7 +283,7 @@ $('locate').addEventListener('click', () => {
   notice(t().locating);
   navigator.geolocation.getCurrentPosition(async ({ coords }) => {
     /* About one kilometre is enough for UV, so the exact position never leaves the browser. */
-    const here = [TEXT.sv.locate, '', round2(coords.latitude), round2(coords.longitude), TEXT.en.locate, 0];
+    const here = [TEXT.sv.locate, '', round2(coords.latitude), round2(coords.longitude), TEXT.en.locate, 0, 0];
     const km = (p) => 111 * Math.hypot(p[2] - here[2], (p[3] - here[3]) * Math.cos(here[2] * RAD));
     try {
       const nearest = (await loadPlaces()).reduce((a, b) => (km(b) < km(a) ? b : a));
@@ -275,7 +294,7 @@ $('locate').addEventListener('click', () => {
 });
 $('hour').addEventListener('input', (e) => { if (!state.day) return; state.shown = Number(e.target.value); render(); });
 $('reset').addEventListener('click', () => { state.shown = null; render(); });
-document.querySelector('.logo').addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', location.pathname); show(STOCKHOLM); });
+document.querySelector('.logo').addEventListener('click', (e) => { if (OWN) return; e.preventDefault(); history.replaceState(null, '', location.pathname); show(STOCKHOLM); });
 
 /* Each language has its own address, but switching keeps the chosen place. */
 function switchLanguage(lang) {
@@ -283,7 +302,9 @@ function switchLanguage(lang) {
   if (!state.forecast) load();
 }
 $('lang').addEventListener('click', (e) => {
+  if (onOwnPage()) return;
   e.preventDefault();
+  if (t().switchLang === 'sv' && state.place[6]) { location.href = new URL(`${state.place[6]}/`, import.meta.url); return; }
   history.pushState(null, '', $('lang').href);
   switchLanguage(t().switchLang);
 });
@@ -338,11 +359,11 @@ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.servi
 new ResizeObserver(() => { if (state.day) drawChart(state.shown ?? state.day.hour); }).observe($('day'));
 setLanguage(state.lang);
 
-/* The old town pages forward here as uv.nu/#goteborg. */
+/* The flag on a place page leads to uv.nu/en/#goteborg. */
 async function start() {
   const slug = decodeURIComponent(location.hash.slice(1));
-  if (!slug) return show(STOCKHOLM);
+  if (!slug || OWN) return show(state.place);
   const places = await loadPlaces().catch(() => []);
-  return show(places.find((p) => fold(p[0]).replace(/ /g, '-') === slug) || STOCKHOLM);
+  return open(places.find((p) => p[6] === slug) || STOCKHOLM);
 }
 start();

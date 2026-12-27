@@ -101,3 +101,19 @@ footer a { color: inherit; text-underline-offset: 3px; }
 #tip-install { text-decoration: underline; text-underline-offset: 4px; }
 #tip-hide { width: 44px; margin-right: -14px; font-size: 24px; }
 .with-tip { padding-bottom: 50px; }
+
+/* Below the forecast on the place pages, and the list of all places. */
+footer { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+[data-place] main { min-height: calc(100dvh - 96px); }
+.info { padding: 56px 0 40px; display: grid; gap: 28px; }
+.info h2 { font-size: clamp(26px, 2.6vw, 38px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
+.info p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.4; max-width: 44em; text-wrap: pretty; }
+.info small { font-size: 14px; }
+.info .facts { margin-top: 0; }
+.year { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-block: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.year li { display: grid; justify-items: start; gap: 6px; padding: 14px 0; }
+.year i { width: 14px; height: 14px; border-radius: 50%; background: var(--level); border: 1.5px solid currentColor; }
+.year b { font-size: 24px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.near { list-style: none; padding: 0; margin-top: -18px; display: flex; flex-wrap: wrap; gap: 0 26px; font-size: 18px; }
+.near a { display: inline-block; padding: 10px 0; color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (max-width: 720px) { .year { grid-template-columns: repeat(6, minmax(0, 1fr)); } .info { padding-top: 40px; } }

@@ -128,6 +128,22 @@ footer a { color: inherit; text-underline-offset: 3px; }
 #tip-install { text-decoration: underline; text-underline-offset: 4px; }
 #tip-hide { width: 44px; margin-right: -14px; font-size: 24px; }
 .with-tip { padding-bottom: 50px; }
+
+/* Below the forecast on the place pages, and the list of all places. */
+footer { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+[data-place] main { min-height: calc(100dvh - 96px); }
+.info { padding: 56px 0 40px; display: grid; gap: 28px; }
+.info h2 { font-size: clamp(26px, 2.6vw, 38px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
+.info p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.4; max-width: 44em; text-wrap: pretty; }
+.info small { font-size: 14px; }
+.info .facts { margin-top: 0; }
+.year { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-block: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.year li { display: grid; justify-items: start; gap: 6px; padding: 14px 0; }
+.year i { width: 14px; height: 14px; border-radius: 50%; background: var(--level); border: 1.5px solid currentColor; }
+.year b { font-size: 24px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.near { list-style: none; padding: 0; margin-top: -18px; display: flex; flex-wrap: wrap; gap: 0 26px; font-size: 18px; }
+.near a { display: inline-block; padding: 10px 0; color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (max-width: 720px) { .year { grid-template-columns: repeat(6, minmax(0, 1fr)); } .info { padding-top: 40px; } }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"uv.nu","url":"https://uv.nu/","inLanguage":"sv","description":"Se UV-index just nu där du är. Sök på en ort i Sverige eller resten av världen och se när du behöver skydda dig i solen, idag och de kommande sju dagarna.","applicationCategory":"WeatherApplication","operatingSystem":"Any","isAccessibleForFree":true}</script>
 </head>
@@ -163,13 +179,13 @@ footer a { color: inherit; text-underline-offset: 3px; }
     </section>
     <ol class="week" id="week"></ol>
   </main>
-  <footer><a href="https://open-meteo.com/" id="t-credit">Väderdata från Open-Meteo.com</a></footer>
+  <footer><a href="https://open-meteo.com/" id="t-credit">Väderdata från Open-Meteo.com</a> <a href="./orter/" id="all">Alla orter</a></footer>
 </div>
 <aside class="tip" id="tip" hidden>
   <button type="button" id="tip-install"></button>
   <p id="tip-ios"><span id="tip-before"></span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M8 10.5H5.5v10h13v-10H16"/></svg> <span id="tip-after"></span></p>
   <button type="button" id="tip-hide">×</button>
 </aside>
-<script type="module" src="./app.js?v=8b623811"></script>
+<script type="module" src="./app.js?v=4a5d3050"></script>
 </body>
 </html>

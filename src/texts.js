@@ -12,7 +12,7 @@ export const TEXT = {
     loading: 'Hämtar prognos…', failed: 'Prognosen kunde inte hämtas.', retry: 'Försök igen', searchFailed: 'Sökningen svarar inte just nu. Försök igen om en stund.',
     locating: 'Hämtar din position…', denied: 'Tillåt platsåtkomst i webbläsaren, eller sök på en ort.', noPosition: 'Din position gick inte att hämta. Sök på en ort i stället.',
     script: 'Slå på JavaScript för att se prognosen.',
-    install: 'Lägg till uv.nu på hemskärmen', installIos: ['Lägg till på hemskärmen via', 'Dela'], dismiss: 'Dölj tipset',
+    install: 'Lägg till uv.nu på hemskärmen', installIos: ['Lägg till på hemskärmen via', 'Dela'], dismiss: 'Dölj tipset', all: 'Alla orter', allHref: 'orter/',
   },
   en: {
     locale: 'en-GB', uv: 'UV index', title: 'UV index today in Sweden and worldwide – uv.nu', locate: 'My location', switchTo: 'Byt till svenska', switchLang: 'sv',
@@ -27,6 +27,6 @@ export const TEXT = {
     loading: 'Loading forecast…', failed: 'The forecast could not be loaded.', retry: 'Try again', searchFailed: 'Search isn’t responding right now. Try again in a moment.',
     locating: 'Finding your location…', denied: 'Allow location access in your browser, or search for a place.', noPosition: 'Your location could not be found. Search for a place instead.',
     script: 'Turn on JavaScript to see the forecast.',
-    install: 'Add uv.nu to your home screen', installIos: ['Add to Home Screen via', 'Share'], dismiss: 'Hide this tip',
+    install: 'Add uv.nu to your home screen', installIos: ['Add to Home Screen via', 'Share'], dismiss: 'Hide this tip', all: 'All places', allHref: 'en/places/',
   },
 };

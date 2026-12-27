@@ -12,7 +12,7 @@ const TEXT = {
     loading: 'Hämtar prognos…', failed: 'Prognosen kunde inte hämtas.', retry: 'Försök igen', searchFailed: 'Sökningen svarar inte just nu. Försök igen om en stund.',
     locating: 'Hämtar din position…', denied: 'Tillåt platsåtkomst i webbläsaren, eller sök på en ort.', noPosition: 'Din position gick inte att hämta. Sök på en ort i stället.',
     script: 'Slå på JavaScript för att se prognosen.',
-    install: 'Lägg till uv.nu på hemskärmen', installIos: ['Lägg till på hemskärmen via', 'Dela'], dismiss: 'Dölj tipset',
+    install: 'Lägg till uv.nu på hemskärmen', installIos: ['Lägg till på hemskärmen via', 'Dela'], dismiss: 'Dölj tipset', all: 'Alla orter', allHref: 'orter/',
   },
   en: {
     locale: 'en-GB', uv: 'UV index', title: 'UV index today in Sweden and worldwide – uv.nu', locate: 'My location', switchTo: 'Byt till svenska', switchLang: 'sv',
@@ -27,12 +27,12 @@ const TEXT = {
     loading: 'Loading forecast…', failed: 'The forecast could not be loaded.', retry: 'Try again', searchFailed: 'Search isn’t responding right now. Try again in a moment.',
     locating: 'Finding your location…', denied: 'Allow location access in your browser, or search for a place.', noPosition: 'Your location could not be found. Search for a place instead.',
     script: 'Turn on JavaScript to see the forecast.',
-    install: 'Add uv.nu to your home screen', installIos: ['Add to Home Screen via', 'Share'], dismiss: 'Hide this tip',
+    install: 'Add uv.nu to your home screen', installIos: ['Add to Home Screen via', 'Share'], dismiss: 'Hide this tip', all: 'All places', allHref: 'en/places/',
   },
 };
 
 const $ = (id) => document.getElementById(id);
-/* A place is [Swedish name, Swedish region, latitude, longitude, English name or 0, country code or 0, address of its own page or 0]. */
+/* A place is [Swedish name, Swedish region, latitude, longitude, English name or 0, country code or 0, address of its own page or 0, 1 if it also has an English page]. */
 const STOCKHOLM = ['Stockholm', 'Stockholms län', 59.33, 18.07, 0, 0, 0];
 /* Set on the pages that belong to one place. */
 const OWN = JSON.parse(document.documentElement.dataset.place ?? 'null');
@@ -97,19 +97,23 @@ function advice(uv, hour) {
   return `${now} ${hour >= end ? t().noMore : t().protect(pad(risky[0]), pad(end))}`;
 }
 
+/* The page of a place in one language, or nothing. */
+const pageOf = (p, lang) => p[6] && (lang === 'sv' ? `${p[6]}/` : p[7] && `en/${p[6]}/`);
+const HOME = { sv: './', en: 'en/' };
+const go = (address) => { location.href = new URL(address, import.meta.url); };
 const onOwnPage = () => Boolean(OWN) && state.place === OWN;
 
 function setLanguage(lang) {
   state.lang = document.documentElement.lang = lang;
   if (!onOwnPage()) document.title = t().title;
-  for (const [id, key] of [['t-uv', 'uv'], ['t-locate', 'locate'], ['t-peak', 'peak'], ['t-credit', 'credit'], ['reset', 'reset']]) $(id).textContent = t()[key];
+  for (const [id, key] of [['t-uv', 'uv'], ['t-locate', 'locate'], ['t-peak', 'peak'], ['t-credit', 'credit'], ['all', 'all'], ['reset', 'reset']]) $(id).textContent = t()[key];
   for (const [id, key] of [['q', 'searchLabel'], ['day', 'day'], ['hour', 'hour'], ['week', 'week'], ['lang', 'switchTo']]) $(id).setAttribute('aria-label', t()[key]);
   $('q').placeholder = t().search;
   $('lang').title = t().switchTo;
   $('lang').lang = t().switchLang;
   $('lang').hreflang = t().switchLang;
-  $('lang').href = new URL(lang === 'en' ? './' : onOwnPage() ? `en/#${OWN[6]}` : 'en/', import.meta.url);
-  $('all').hidden = lang === 'en';
+  $('lang').href = new URL(onOwnPage() ? pageOf(OWN, t().switchLang) || `en/#${OWN[6]}` : HOME[t().switchLang], import.meta.url);
+  $('all').href = new URL(t().allHref, import.meta.url);
   $('lang').innerHTML = FLAGS[t().switchLang];
   $('notice').hidden = true;
   drawTip();
@@ -178,17 +182,19 @@ function showName() {
   $('q').style.setProperty('--chars', Math.max(10, name.length));
 }
 
-/* The place pages are in Swedish. In English the place opens where you are. */
+/* Opens the page of the place, or shows the place here if it has none in this language. */
 function open(place) {
-  if (state.lang === 'sv' && place[6] && !(onOwnPage() && place[6] === OWN[6])) location.href = new URL(`${place[6]}/`, import.meta.url);
-  else show(onOwnPage() && place[6] && place[6] === OWN[6] ? OWN : place);
+  const here = onOwnPage() && place[6] === OWN[6];
+  const page = pageOf(place, state.lang);
+  if (page && !here) go(page);
+  else show(here ? OWN : place);
 }
 
 /* Shows a place without a page of its own. A place page then turns into the start page. */
 function leaveOwnPage() {
   if (!onOwnPage()) return;
   $('info').remove();
-  history.replaceState(null, '', new URL('./', import.meta.url));
+  history.replaceState(null, '', new URL(HOME[state.lang], import.meta.url));
 }
 
 async function show(place) {
@@ -335,7 +341,8 @@ function switchLanguage(lang) {
 $('lang').addEventListener('click', (e) => {
   if (onOwnPage()) return;
   e.preventDefault();
-  if (t().switchLang === 'sv' && state.place[6]) { location.href = new URL(`${state.place[6]}/`, import.meta.url); return; }
+  const page = pageOf(state.place, t().switchLang);
+  if (page) { go(page); return; }
   history.pushState(null, '', $('lang').href);
   switchLanguage(t().switchLang);
 });
@@ -390,7 +397,7 @@ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.servi
 new ResizeObserver(() => { if (state.day) drawChart(state.shown ?? state.day.hour); }).observe($('day'));
 setLanguage(state.lang);
 
-/* The flag on a place page leads to uv.nu/en/#goteborg. */
+/* The flag on a place page without an English version leads to uv.nu/en/#torekov. */
 async function start() {
   const slug = decodeURIComponent(location.hash.slice(1));
   if (!slug || OWN) return show(state.place);

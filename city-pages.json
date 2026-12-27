@@ -213,7 +213,8 @@
     "lat": 59.3616,
     "lon": 18.1395,
     "county": "Stockholms län",
-    "population": 44642
+    "population": 44642,
+    "prep": "på"
   },
   {
     "name": "Borlänge",
@@ -398,5 +399,331 @@
     "lon": 12.5275,
     "county": "Västra Götalands län",
     "population": 27895
+  },
+  {
+    "name": "Kiruna",
+    "slug": "kiruna",
+    "lat": 67.8523,
+    "lon": 20.2681,
+    "county": "Norrbottens län"
+  },
+  {
+    "name": "Visby",
+    "slug": "visby",
+    "lat": 57.6296,
+    "lon": 18.3115,
+    "county": "Gotlands län"
+  },
+  {
+    "name": "Åre",
+    "slug": "are",
+    "lat": 63.3959,
+    "lon": 12.8846,
+    "county": "Jämtlands län"
+  },
+  {
+    "name": "Öland",
+    "slug": "oland",
+    "lat": 56.66,
+    "lon": 16.75,
+    "county": "Kalmar län",
+    "prep": "på"
+  },
+  {
+    "name": "Alanya",
+    "slug": "alanya",
+    "lat": 36.54,
+    "lon": 32.0,
+    "country": "Turkiet"
+  },
+  {
+    "name": "Algarve",
+    "slug": "algarve",
+    "lat": 37.09,
+    "lon": -8.25,
+    "country": "Portugal"
+  },
+  {
+    "name": "Alicante",
+    "slug": "alicante",
+    "lat": 38.35,
+    "lon": -0.48,
+    "country": "Spanien"
+  },
+  {
+    "name": "Antalya",
+    "slug": "antalya",
+    "lat": 36.91,
+    "lon": 30.7,
+    "country": "Turkiet"
+  },
+  {
+    "name": "Aten",
+    "slug": "aten",
+    "lat": 37.98,
+    "lon": 23.73,
+    "country": "Grekland"
+  },
+  {
+    "name": "Bali",
+    "slug": "bali",
+    "lat": -8.65,
+    "lon": 115.22,
+    "country": "Indonesien",
+    "prep": "på"
+  },
+  {
+    "name": "Bangkok",
+    "slug": "bangkok",
+    "lat": 13.75,
+    "lon": 100.5,
+    "country": "Thailand"
+  },
+  {
+    "name": "Barcelona",
+    "slug": "barcelona",
+    "lat": 41.39,
+    "lon": 2.16,
+    "country": "Spanien"
+  },
+  {
+    "name": "Cypern",
+    "slug": "cypern",
+    "lat": 34.99,
+    "lon": 34.0,
+    "country": "Cypern",
+    "prep": "på"
+  },
+  {
+    "name": "Dubai",
+    "slug": "dubai",
+    "lat": 25.08,
+    "lon": 55.31,
+    "country": "Förenade arabemiraten"
+  },
+  {
+    "name": "Fuerteventura",
+    "slug": "fuerteventura",
+    "lat": 28.74,
+    "lon": -13.87,
+    "country": "Spanien",
+    "prep": "på"
+  },
+  {
+    "name": "Gran Canaria",
+    "slug": "gran-canaria",
+    "lat": 27.77,
+    "lon": -15.58,
+    "country": "Spanien",
+    "prep": "på"
+  },
+  {
+    "name": "Hurghada",
+    "slug": "hurghada",
+    "lat": 27.26,
+    "lon": 33.81,
+    "country": "Egypten"
+  },
+  {
+    "name": "Kapstaden",
+    "slug": "kapstaden",
+    "lat": -33.93,
+    "lon": 18.42,
+    "country": "Sydafrika"
+  },
+  {
+    "name": "Koh Samui",
+    "slug": "koh-samui",
+    "lat": 9.51,
+    "lon": 100.01,
+    "country": "Thailand",
+    "prep": "på"
+  },
+  {
+    "name": "Kos",
+    "slug": "kos",
+    "lat": 36.89,
+    "lon": 27.29,
+    "country": "Grekland",
+    "prep": "på"
+  },
+  {
+    "name": "Krabi",
+    "slug": "krabi",
+    "lat": 8.06,
+    "lon": 98.92,
+    "country": "Thailand"
+  },
+  {
+    "name": "Kreta",
+    "slug": "kreta",
+    "lat": 35.34,
+    "lon": 25.13,
+    "country": "Grekland",
+    "prep": "på"
+  },
+  {
+    "name": "Köpenhamn",
+    "slug": "kopenhamn",
+    "lat": 55.68,
+    "lon": 12.57,
+    "country": "Danmark"
+  },
+  {
+    "name": "Lanzarote",
+    "slug": "lanzarote",
+    "lat": 28.96,
+    "lon": -13.6,
+    "country": "Spanien",
+    "prep": "på"
+  },
+  {
+    "name": "Lissabon",
+    "slug": "lissabon",
+    "lat": 38.72,
+    "lon": -9.13,
+    "country": "Portugal"
+  },
+  {
+    "name": "London",
+    "slug": "london",
+    "lat": 51.51,
+    "lon": -0.13,
+    "country": "Storbritannien"
+  },
+  {
+    "name": "Madeira",
+    "slug": "madeira",
+    "lat": 32.65,
+    "lon": -16.91,
+    "country": "Portugal",
+    "prep": "på"
+  },
+  {
+    "name": "Maldiverna",
+    "slug": "maldiverna",
+    "lat": 4.18,
+    "lon": 73.51,
+    "country": "Maldiverna",
+    "prep": "på"
+  },
+  {
+    "name": "Mallorca",
+    "slug": "mallorca",
+    "lat": 39.62,
+    "lon": 2.98,
+    "country": "Spanien",
+    "prep": "på"
+  },
+  {
+    "name": "Malta",
+    "slug": "malta",
+    "lat": 35.9,
+    "lon": 14.51,
+    "country": "Malta",
+    "prep": "på"
+  },
+  {
+    "name": "Miami",
+    "slug": "miami",
+    "lat": 25.77,
+    "lon": -80.19,
+    "country": "USA"
+  },
+  {
+    "name": "Málaga",
+    "slug": "malaga",
+    "lat": 36.72,
+    "lon": -4.42,
+    "country": "Spanien"
+  },
+  {
+    "name": "New York",
+    "slug": "new-york",
+    "lat": 40.71,
+    "lon": -74.01,
+    "country": "USA"
+  },
+  {
+    "name": "Nice",
+    "slug": "nice",
+    "lat": 43.7,
+    "lon": 7.27,
+    "country": "Frankrike"
+  },
+  {
+    "name": "Oslo",
+    "slug": "oslo",
+    "lat": 59.91,
+    "lon": 10.75,
+    "country": "Norge"
+  },
+  {
+    "name": "Paris",
+    "slug": "paris",
+    "lat": 48.85,
+    "lon": 2.35,
+    "country": "Frankrike"
+  },
+  {
+    "name": "Phuket",
+    "slug": "phuket",
+    "lat": 7.89,
+    "lon": 98.4,
+    "country": "Thailand",
+    "prep": "på"
+  },
+  {
+    "name": "Rhodos",
+    "slug": "rhodos",
+    "lat": 36.43,
+    "lon": 28.22,
+    "country": "Grekland",
+    "prep": "på"
+  },
+  {
+    "name": "Rom",
+    "slug": "rom",
+    "lat": 41.89,
+    "lon": 12.51,
+    "country": "Italien"
+  },
+  {
+    "name": "Santorini",
+    "slug": "santorini",
+    "lat": 36.42,
+    "lon": 25.43,
+    "country": "Grekland",
+    "prep": "på"
+  },
+  {
+    "name": "Split",
+    "slug": "split",
+    "lat": 43.51,
+    "lon": 16.44,
+    "country": "Kroatien"
+  },
+  {
+    "name": "Sydney",
+    "slug": "sydney",
+    "lat": -33.87,
+    "lon": 151.21,
+    "country": "Australien"
+  },
+  {
+    "name": "Teneriffa",
+    "slug": "teneriffa",
+    "lat": 28.1,
+    "lon": -16.72,
+    "country": "Spanien",
+    "prep": "på"
+  },
+  {
+    "name": "Zanzibar",
+    "slug": "zanzibar",
+    "lat": -6.16,
+    "lon": 39.19,
+    "country": "Tanzania",
+    "prep": "på"
   }
 ]

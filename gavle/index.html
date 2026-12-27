@@ -3,93 +3,96 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>UV-index Gävle idag – uv.nu</title>
-  <meta name="description" content="Aktuellt UV-index i Gävle idag. Se när solskydd rekommenderas, dagens topp och UV-prognos timme för timme.">
+  <title>UV-index Gävle idag – prognos timme för timme | uv.nu</title>
+  <meta name="description" content="UV-index i Gävle just nu, dagens högsta värde och prognos för de kommande dagarna. Se vilka timmar du behöver solskydd.">
   <link rel="canonical" href="https://uv.nu/gavle/">
   <meta name="theme-color" content="#f7f4ee">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="uv.nu">
-  <meta property="og:title" content="UV-index Gävle idag – uv.nu">
-  <meta property="og:description" content="Aktuellt UV-index i Gävle idag. Se när solskydd rekommenderas, dagens topp och UV-prognos timme för timme.">
-  <meta property="og:url" content="https://uv.nu/gavle/">
+  <meta property="og:site_name" content="uv.nu">
+  <meta property="og:locale" content="sv_SE">
   <meta property="og:type" content="website">
+  <meta property="og:title" content="UV-index Gävle idag – prognos timme för timme | uv.nu">
+  <meta property="og:description" content="UV-index i Gävle just nu, dagens högsta värde och prognos för de kommande dagarna. Se vilka timmar du behöver solskydd.">
+  <meta property="og:url" content="https://uv.nu/gavle/">
+  <meta property="og:image" content="https://uv.nu/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icon-180.png">
   <link rel="manifest" href="../manifest.json">
-  <link rel="apple-touch-icon" href="../icon.svg">
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "UV-index Gävle idag", "url": "https://uv.nu/gavle/", "applicationCategory": "WeatherApplication", "operatingSystem": "Any", "description": "Aktuellt UV-index i Gävle idag. Se när solskydd rekommenderas, dagens topp och UV-prognos timme för timme."}</script>
+  <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://uv.nu/gavle/","url":"https://uv.nu/gavle/","name":"UV-index Gävle idag – prognos timme för timme | uv.nu","description":"UV-index i Gävle just nu, dagens högsta värde och prognos för de kommande dagarna. Se vilka timmar du behöver solskydd.","inLanguage":"sv","isPartOf":{"@id":"https://uv.nu/#website"},"about":{"@type":"Place","name":"Gävle","address":"Gävleborgs län","geo":{"@type":"GeoCoordinates","latitude":60.6868,"longitude":17.1297}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"UV-index idag","item":"https://uv.nu/"},{"@type":"ListItem","position":2,"name":"Gävle","item":"https://uv.nu/gavle/"}]}]}</script>
 </head>
 <body>
   <div class="page">
-    <div id="install-banner" class="banner" aria-live="polite">
-      <div><div class="banner-title">Lägg till uv.nu på hemskärmen</div><div id="install-copy" class="banner-copy"></div></div>
+    <div id="install-banner" class="banner" hidden>
+      <div><strong>Lägg till uv.nu på hemskärmen</strong><div id="install-copy" class="banner-copy"></div></div>
+      <button id="install-btn" class="ghost-btn" type="button" hidden>Installera</button>
       <button id="install-close" class="text-btn" type="button">Stäng</button>
     </div>
-
     <header class="topbar">
-      <a class="brand" href="../" aria-label="uv.nu startsida" style="text-decoration:none">
-        <div class="brand-mark" aria-hidden="true"></div>
-        <div><div class="brand-title">uv.nu</div><div class="brand-sub">UV-index för Sverige och fler platser</div></div>
-      </a>
-      <button id="location-btn" class="pill-btn" type="button" aria-haspopup="dialog"><span class="muted">Plats</span><span id="location-label" class="value">Gävle</span></button>
+      <a class="brand" href="../" aria-label="uv.nu startsida"><span class="brand-mark" aria-hidden="true"></span><span><span class="brand-title">uv.nu</span><span class="brand-sub">UV-index i Sverige och världen</span></span></a>
+      <div class="topbar-actions">
+        <button id="location-btn" class="pill-btn" type="button" aria-haspopup="dialog"><span class="muted">Sök plats</span><span id="location-label" class="value">Gävle</span></button>
+        <button id="gps-btn-top" class="pill-btn" type="button">Min position</button>
+      </div>
     </header>
-
     <main>
-      <section class="card hero">
-        <div class="hero-top">
-          <div>
-            <div class="eyebrow">Uppdaterad <span id="updated-at">–</span></div>
-            <h1 class="page-title">UV-index i Gävle idag</h1>
-            <p class="visually-hidden">Aktuellt UV-index för Gävle, med dagens topp, molnighet och tydliga rekommendationer.</p>
-          </div>
-        </div>
+      <nav class="crumb" aria-label="Brödsmulor"><a href="../">UV-index idag</a> <span aria-hidden="true">›</span> Gävle</nav>
+      <section id="hero" class="card hero">
+        <div class="hero-top"><h1 id="page-title" class="page-title">UV-index i Gävle idag</h1><span id="local-time" class="eyebrow"></span></div>
         <div class="hero-main">
           <div>
             <div id="uv-number" class="uv-number">–</div>
-            <div id="hero-status" class="hero-status">Hämtar data…</div>
-            <div id="hero-copy" class="hero-copy">Vi hämtar dagens UV-index och molnighet för vald plats.</div>
+            <p id="hero-status" class="hero-status">Hämtar prognos…</p>
+            <p id="hero-copy" class="hero-copy" role="status"><noscript>Slå på JavaScript för att se prognosen.</noscript></p>
           </div>
-          <div class="hero-stats">
-            <div class="stat-row"><div class="label">Skydd</div><div id="protect-value" class="value">–</div></div>
-            <div class="stat-row"><div class="label">Dagens topp</div><div id="peak-value" class="value">–</div></div>
-            <div class="stat-row"><div class="label">Molnighet nu</div><div id="cloud-value" class="value">–</div></div>
-          </div>
+          <dl class="hero-stats">
+            <div class="stat-row"><dt>Skydd idag</dt><dd id="protect-value">–</dd></div>
+            <div class="stat-row"><dt>Högst idag</dt><dd id="peak-value">–</dd></div>
+            <div class="stat-row"><dt>Moln nu</dt><dd id="cloud-value">–</dd></div>
+          </dl>
         </div>
-        <div class="scale">
-          <div class="scale-track"><div id="scale-marker" class="scale-marker" style="left:0%"></div></div>
-          <div class="scale-labels">
-            <div class="scale-low"><strong>1–2</strong>Låg</div><div class="scale-moderate"><strong>3–5</strong>Måttlig</div><div class="scale-high"><strong>6–7</strong>Hög</div><div class="scale-very-high"><strong>8–10</strong>Mycket hög</div><div class="scale-extreme"><strong>11+</strong>Extrem</div>
-          </div>
+        <div class="scale" aria-hidden="true">
+          <div class="scale-track"><span id="scale-marker" class="scale-marker" hidden></span></div>
+          <div class="scale-labels"><span><b>0–2</b>Låg</span><span><b>3–5</b>Måttlig</span><span><b>6–7</b>Hög</span><span><b>8–10</b>Mycket hög</span><span><b>11+</b>Extrem</span></div>
         </div>
+        <p class="source-line">Från UV-index 3 behöver de flesta skydda sig. <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a></p>
       </section>
-
-      <p class="source-line">Enligt <a href="https://www.stralsakerhetsmyndigheten.se" target="_blank" rel="noopener">Strålsäkerhetsmyndigheten</a> är det viktigt för de flesta att skydda sig i solen när UV-index är 3 eller högre.</p>
-
-      <div class="main-content">
-        <section class="card chart-card">
-          <div class="chart-head"><div><div class="section-title">UV-index idag</div><div id="chart-note" class="chart-note">Timme för timme</div></div></div>
-          <div id="chart-bars" class="chart-wrap" aria-label="UV-index idag som stapeldiagram"></div>
-          <div class="legend"><span class="legend-item"><span class="legend-dot" style="background:var(--uv-low)"></span>Låg</span><span class="legend-item"><span class="legend-dot" style="background:var(--uv-moderate)"></span>Måttlig</span><span class="legend-item"><span class="legend-dot" style="background:var(--uv-high)"></span>Hög</span><span class="legend-item"><span class="legend-dot" style="background:var(--uv-very-high)"></span>Mycket hög</span><span class="legend-item"><span class="legend-dot" style="background:var(--uv-extreme)"></span>Extrem</span></div>
-        </section>
-        <section class="card tips-card">
-          <div class="section-title">Rekommendationer idag</div>
-          <div id="tips-grid" class="tips-grid"></div>
-        </section>
-      </div>
+      <section class="card">
+        <div class="chart-head"><h2 class="section-title">Timme för timme</h2><span id="chart-note" class="chart-note"></span></div>
+        <div id="chart-bars" class="chart-wrap"></div>
+      </section>
+      <section class="card">
+        <h2 class="section-title">Kommande dagar</h2>
+        <ol id="days" class="days"></ol>
+      </section>
+      <section class="card">
+        <h2 class="section-title">Råd för idag</h2>
+        <div id="tips-grid" class="tips-grid"></div>
+      </section>
+      <section class="card text-card">
+        <h2 class="section-title">UV-index i Gävle under året</h2>
+        <p>En klar dag kan UV-index i Gävle nå 3 eller mer från april till augusti. Då behöver de flesta skydda sig mitt på dagen. Solen står som högst 53 grader över horisonten, och UV-index blir då ungefär 5 i juni. Det är lägre än i Stockholm, där motsvarande värde är ungefär 6. Under 4 månader på vintern är UV-strålningen nära noll.</p>
+        <table class="year"><caption>Typiskt högsta UV-index en klar dag</caption>
+          <thead><tr><th scope="col"><abbr title="januari">jan</abbr></th><th scope="col"><abbr title="februari">feb</abbr></th><th scope="col"><abbr title="mars">mar</abbr></th><th scope="col"><abbr title="april">apr</abbr></th><th scope="col"><abbr title="maj">maj</abbr></th><th scope="col"><abbr title="juni">jun</abbr></th><th scope="col"><abbr title="juli">jul</abbr></th><th scope="col"><abbr title="augusti">aug</abbr></th><th scope="col"><abbr title="september">sep</abbr></th><th scope="col"><abbr title="oktober">okt</abbr></th><th scope="col"><abbr title="november">nov</abbr></th><th scope="col"><abbr title="december">dec</abbr></th></tr></thead>
+          <tbody><tr><td><span class="uv-chip" data-level="low">0</span></td><td><span class="uv-chip" data-level="low">0</span></td><td><span class="uv-chip" data-level="low">1</span></td><td><span class="uv-chip" data-level="moderate">3</span></td><td><span class="uv-chip" data-level="moderate">4</span></td><td><span class="uv-chip" data-level="moderate">5</span></td><td><span class="uv-chip" data-level="moderate">5</span></td><td><span class="uv-chip" data-level="moderate">4</span></td><td><span class="uv-chip" data-level="low">2</span></td><td><span class="uv-chip" data-level="low">1</span></td><td><span class="uv-chip" data-level="low">0</span></td><td><span class="uv-chip" data-level="low">0</span></td></tr></tbody></table>
+        <p class="fine">Värdena är uppskattade från solens höjd och typisk ozonmängd. Moln sänker dem, snö och hög höjd höjer dem. Prognosen ovan gäller vädret just nu.</p>
+      </section>
+      <section class="card text-card"><h2 class="section-title">Orter i närheten</h2><ul class="places"><li><a href="../falun/">Falun</a></li><li><a href="../borlange/">Borlänge</a></li><li><a href="../uppsala/">Uppsala</a></li><li><a href="../vasteras/">Västerås</a></li><li><a href="../marsta/">Märsta</a></li><li><a href="../vallentuna/">Vallentuna</a></li><li><a href="../upplands-vasby-och-sollentuna/">Upplands Väsby och Sollentuna</a></li><li><a href="../akersberga/">Åkersberga</a></li></ul></section>
     </main>
-
-    <footer class="footer">© 2026 uv.nu · Data från <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></footer>
+    <footer class="footer">© 2026 uv.nu · <a href="../om/">Om uv.nu och integritet</a> · <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.sv" rel="noopener">CC BY 4.0</a>)</footer>
   </div>
-
-  <div id="search-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="search-title">
-    <div class="sheet">
-      <div class="sheet-head"><div><div id="search-title" class="sheet-title">Välj plats</div><div class="sheet-sub">Sverige först, med stöd för stadsdelar, alias och utvalda platser utomlands.</div></div><button id="search-close" class="icon-btn" type="button" aria-label="Stäng">×</button></div>
-      <div class="sheet-body"><div class="search-input-row"><input id="search-input" class="search-input" type="search" placeholder="Sök ort, kommun, stadsdel eller stad…" autocomplete="off"><button id="gps-btn" class="ghost-btn" type="button">Min position</button></div><div id="search-results" class="search-results"><div class="hint">Börja skriva för att söka. Exempel: Stockholm, Aspudden, Åre, Köpenhamn.</div></div></div>
+  <dialog id="search-overlay" class="sheet" aria-labelledby="search-title">
+    <div class="sheet-head"><h2 id="search-title" class="sheet-title">Välj plats</h2><button id="search-close" class="icon-btn" type="button" aria-label="Stäng">×</button></div>
+    <div class="sheet-body">
+      <form id="search-form" class="search-input-row"><input id="search-input" class="search-input" type="search" aria-label="Sök ort" placeholder="Sök ort, stadsdel eller resmål" autocomplete="off" enterkeyhint="search"><button id="gps-btn" class="ghost-btn" type="button">Min position</button></form>
+      <div id="search-results" class="search-results" aria-live="polite"></div>
     </div>
-  </div>
-  <script>window.UVNU_INITIAL_PLACE = {"name": "Gävle", "lat": 60.6868, "lon": 17.1297, "route_slug": "gavle", "county": "Gävleborgs län"};</script>
-  <script>window.UVNU_ASSET_BASE = '../';</script>
-  <script src="../sweden-search.js"></script>
-  <script src="../app.js"></script>
+  </dialog>
+  <script>window.UVNU_PAGE = {"base":"../","home":false,"title":"UV-index Gävle idag – prognos timme för timme | uv.nu","place":{"name":"Gävle","lat":60.6868,"lon":17.1297}};</script>
+  <script src="../sweden-search.js" defer></script>
+  <script src="../app.js" defer></script>
 </body>
 </html>

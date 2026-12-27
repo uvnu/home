@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>UV-index Bangkok idag – prognos timme för timme | uv.nu</title>
+  <meta name="description" content="UV-index i Bangkok just nu, dagens högsta värde och prognos för de kommande dagarna. Se vilka timmar du behöver solskydd.">
+  <link rel="canonical" href="https://uv.nu/bangkok/">
+  <meta name="theme-color" content="#f7f4ee">
+  <meta property="og:site_name" content="uv.nu">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UV-index Bangkok idag – prognos timme för timme | uv.nu">
+  <meta property="og:description" content="UV-index i Bangkok just nu, dagens högsta värde och prognos för de kommande dagarna. Se vilka timmar du behöver solskydd.">
+  <meta property="og:url" content="https://uv.nu/bangkok/">
+  <meta property="og:image" content="https://uv.nu/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icon-180.png">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://uv.nu/bangkok/","url":"https://uv.nu/bangkok/","name":"UV-index Bangkok idag – prognos timme för timme | uv.nu","description":"UV-index i Bangkok just nu, dagens högsta värde och prognos för de kommande dagarna. Se vilka timmar du behöver solskydd.","inLanguage":"sv","isPartOf":{"@id":"https://uv.nu/#website"},"about":{"@type":"Place","name":"Bangkok","address":"Thailand","geo":{"@type":"GeoCoordinates","latitude":13.75,"longitude":100.5}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"UV-index idag","item":"https://uv.nu/"},{"@type":"ListItem","position":2,"name":"Bangkok","item":"https://uv.nu/bangkok/"}]}]}</script>
+</head>
+<body>
+  <div class="page">
+    <div id="install-banner" class="banner" hidden>
+      <div><strong>Lägg till uv.nu på hemskärmen</strong><div id="install-copy" class="banner-copy"></div></div>
+      <button id="install-btn" class="ghost-btn" type="button" hidden>Installera</button>
+      <button id="install-close" class="text-btn" type="button">Stäng</button>
+    </div>
+    <header class="topbar">
+      <a class="brand" href="../" aria-label="uv.nu startsida"><span class="brand-mark" aria-hidden="true"></span><span><span class="brand-title">uv.nu</span><span class="brand-sub">UV-index i Sverige och världen</span></span></a>
+      <div class="topbar-actions">
+        <button id="location-btn" class="pill-btn" type="button" aria-haspopup="dialog"><span class="muted">Sök plats</span><span id="location-label" class="value">Bangkok</span></button>
+        <button id="gps-btn-top" class="pill-btn" type="button">Min position</button>
+      </div>
+    </header>
+    <main>
+      <nav class="crumb" aria-label="Brödsmulor"><a href="../">UV-index idag</a> <span aria-hidden="true">›</span> Bangkok</nav>
+      <section id="hero" class="card hero">
+        <div class="hero-top"><h1 id="page-title" class="page-title">UV-index i Bangkok idag</h1><span id="local-time" class="eyebrow"></span></div>
+        <div class="hero-main">
+          <div>
+            <div id="uv-number" class="uv-number">–</div>
+            <p id="hero-status" class="hero-status">Hämtar prognos…</p>
+            <p id="hero-copy" class="hero-copy" role="status"><noscript>Slå på JavaScript för att se prognosen.</noscript></p>
+          </div>
+          <dl class="hero-stats">
+            <div class="stat-row"><dt>Skydd idag</dt><dd id="protect-value">–</dd></div>
+            <div class="stat-row"><dt>Högst idag</dt><dd id="peak-value">–</dd></div>
+            <div class="stat-row"><dt>Moln nu</dt><dd id="cloud-value">–</dd></div>
+          </dl>
+        </div>
+        <div class="scale" aria-hidden="true">
+          <div class="scale-track"><span id="scale-marker" class="scale-marker" hidden></span></div>
+          <div class="scale-labels"><span><b>0–2</b>Låg</span><span><b>3–5</b>Måttlig</span><span><b>6–7</b>Hög</span><span><b>8–10</b>Mycket hög</span><span><b>11+</b>Extrem</span></div>
+        </div>
+        <p class="source-line">Från UV-index 3 behöver de flesta skydda sig. <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a></p>
+      </section>
+      <section class="card">
+        <div class="chart-head"><h2 class="section-title">Timme för timme</h2><span id="chart-note" class="chart-note"></span></div>
+        <div id="chart-bars" class="chart-wrap"></div>
+      </section>
+      <section class="card">
+        <h2 class="section-title">Kommande dagar</h2>
+        <ol id="days" class="days"></ol>
+      </section>
+      <section class="card">
+        <h2 class="section-title">Råd för idag</h2>
+        <div id="tips-grid" class="tips-grid"></div>
+      </section>
+      <section class="card text-card">
+        <h2 class="section-title">UV-index i Bangkok under året</h2>
+        <p>En klar dag kan UV-index i Bangkok nå 3 eller mer året runt. Då behöver de flesta skydda sig mitt på dagen. Solen står som högst 90 grader över horisonten, och UV-index blir då ungefär 13 i juli. I Stockholm är motsvarande värde ungefär 6.</p>
+        <table class="year"><caption>Typiskt högsta UV-index en klar dag</caption>
+          <thead><tr><th scope="col"><abbr title="januari">jan</abbr></th><th scope="col"><abbr title="februari">feb</abbr></th><th scope="col"><abbr title="mars">mar</abbr></th><th scope="col"><abbr title="april">apr</abbr></th><th scope="col"><abbr title="maj">maj</abbr></th><th scope="col"><abbr title="juni">jun</abbr></th><th scope="col"><abbr title="juli">jul</abbr></th><th scope="col"><abbr title="augusti">aug</abbr></th><th scope="col"><abbr title="september">sep</abbr></th><th scope="col"><abbr title="oktober">okt</abbr></th><th scope="col"><abbr title="november">nov</abbr></th><th scope="col"><abbr title="december">dec</abbr></th></tr></thead>
+          <tbody><tr><td><span class="uv-chip" data-level="very-high">8</span></td><td><span class="uv-chip" data-level="very-high">9</span></td><td><span class="uv-chip" data-level="extreme">11</span></td><td><span class="uv-chip" data-level="extreme">12</span></td><td><span class="uv-chip" data-level="extreme">12</span></td><td><span class="uv-chip" data-level="extreme">12</span></td><td><span class="uv-chip" data-level="extreme">13</span></td><td><span class="uv-chip" data-level="extreme">13</span></td><td><span class="uv-chip" data-level="extreme">12</span></td><td><span class="uv-chip" data-level="extreme">11</span></td><td><span class="uv-chip" data-level="very-high">8</span></td><td><span class="uv-chip" data-level="high">7</span></td></tr></tbody></table>
+        <p class="fine">Värdena är uppskattade från solens höjd och typisk ozonmängd. Moln sänker dem, snö och hög höjd höjer dem. Prognosen ovan gäller vädret just nu.</p>
+      </section>
+      <section class="card text-card"><h2 class="section-title">Fler resmål</h2><ul class="places"><li><a href="../koh-samui/">Koh Samui</a></li><li><a href="../krabi/">Krabi</a></li><li><a href="../phuket/">Phuket</a></li><li><a href="../bali/">Bali</a></li><li><a href="../maldiverna/">Maldiverna</a></li><li><a href="../dubai/">Dubai</a></li><li><a href="../zanzibar/">Zanzibar</a></li><li><a href="../hurghada/">Hurghada</a></li></ul></section>
+    </main>
+    <footer class="footer">© 2026 uv.nu · <a href="../om/">Om uv.nu och integritet</a> · <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.sv" rel="noopener">CC BY 4.0</a>)</footer>
+  </div>
+  <dialog id="search-overlay" class="sheet" aria-labelledby="search-title">
+    <div class="sheet-head"><h2 id="search-title" class="sheet-title">Välj plats</h2><button id="search-close" class="icon-btn" type="button" aria-label="Stäng">×</button></div>
+    <div class="sheet-body">
+      <form id="search-form" class="search-input-row"><input id="search-input" class="search-input" type="search" aria-label="Sök ort" placeholder="Sök ort, stadsdel eller resmål" autocomplete="off" enterkeyhint="search"><button id="gps-btn" class="ghost-btn" type="button">Min position</button></form>
+      <div id="search-results" class="search-results" aria-live="polite"></div>
+    </div>
+  </dialog>
+  <script>window.UVNU_PAGE = {"base":"../","home":false,"title":"UV-index Bangkok idag – prognos timme för timme | uv.nu","place":{"name":"Bangkok","lat":13.75,"lon":100.5}};</script>
+  <script src="../sweden-search.js" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>

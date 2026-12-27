@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "generated": "2026-03-16",
   "country": "GLOBAL",
   "model": "curated-abroad-seed",
@@ -7,10 +7,10 @@
     "Curated starter set for travel-relevant places abroad.",
     "Intended for future Sweden-first search fallback after zero Swedish matches.",
     "Kept separate so homepage wiring can stay simple for now.",
-    "Expanded curated seed with major world cities; live geocoding still handles the long tail."
+    "Coordinates added so results open without a geocoding call."
   ],
   "stats": {
-    "total": 102
+    "total": 116
   },
   "places": [
     {
@@ -31,7 +31,9 @@
       ],
       "search_priority": 20,
       "search_hidden": false,
-      "route_slug": "berlin"
+      "route_slug": "berlin",
+      "lat": 52.52,
+      "lon": 13.41
     },
     {
       "id": "kopenhamn-dk",
@@ -54,7 +56,9 @@
       ],
       "search_priority": 20,
       "search_hidden": false,
-      "route_slug": "copenhagen"
+      "route_slug": "kopenhamn",
+      "lat": 55.68,
+      "lon": 12.57
     },
     {
       "id": "barcelona-es",
@@ -74,7 +78,9 @@
       ],
       "search_priority": 20,
       "search_hidden": false,
-      "route_slug": "barcelona"
+      "route_slug": "barcelona",
+      "lat": 41.39,
+      "lon": 2.16
     },
     {
       "id": "helsingfors-fi",
@@ -95,7 +101,9 @@
       ],
       "search_priority": 20,
       "search_hidden": false,
-      "route_slug": "helsingfors"
+      "route_slug": "helsingfors",
+      "lat": 60.17,
+      "lon": 24.94
     },
     {
       "id": "paris-fr",
@@ -115,7 +123,9 @@
       ],
       "search_priority": 20,
       "search_hidden": false,
-      "route_slug": "paris"
+      "route_slug": "paris",
+      "lat": 48.85,
+      "lon": 2.35
     },
     {
       "id": "london-gb",
@@ -135,7 +145,9 @@
       ],
       "search_priority": 20,
       "search_hidden": false,
-      "route_slug": "london"
+      "route_slug": "london",
+      "lat": 51.51,
+      "lon": -0.13
     },
     {
       "id": "oslo-no",
@@ -155,7 +167,9 @@
       ],
       "search_priority": 20,
       "search_hidden": false,
-      "route_slug": "oslo"
+      "route_slug": "oslo",
+      "lat": 59.91,
+      "lon": 10.75
     },
     {
       "id": "new-york-us",
@@ -175,7 +189,9 @@
       ],
       "search_priority": 20,
       "search_hidden": false,
-      "route_slug": "new-york"
+      "route_slug": "new-york",
+      "lat": 40.71,
+      "lon": -74.01
     },
     {
       "id": "istanbul-tr",
@@ -195,7 +211,9 @@
       ],
       "search_priority": 18,
       "search_hidden": false,
-      "route_slug": "istanbul"
+      "route_slug": "istanbul",
+      "lat": 41.01,
+      "lon": 28.95
     },
     {
       "id": "buenos-aires-ar",
@@ -215,7 +233,9 @@
       ],
       "search_priority": 16,
       "search_hidden": null,
-      "route_slug": "buenos-aires"
+      "route_slug": "buenos-aires",
+      "lat": -34.61,
+      "lon": -58.38
     },
     {
       "id": "melbourne-au",
@@ -235,7 +255,9 @@
       ],
       "search_priority": 16,
       "search_hidden": null,
-      "route_slug": "melbourne"
+      "route_slug": "melbourne",
+      "lat": -37.81,
+      "lon": 144.96
     },
     {
       "id": "sydney-au",
@@ -255,7 +277,9 @@
       ],
       "search_priority": 16,
       "search_hidden": null,
-      "route_slug": "sydney"
+      "route_slug": "sydney",
+      "lat": -33.87,
+      "lon": 151.21
     },
     {
       "id": "são-paulo-br",
@@ -276,7 +300,9 @@
       ],
       "search_priority": 16,
       "search_hidden": "sao-paulo",
-      "route_slug": "são-paulo"
+      "route_slug": "são-paulo",
+      "lat": -23.55,
+      "lon": -46.64
     },
     {
       "id": "toronto-ca",
@@ -296,7 +322,9 @@
       ],
       "search_priority": 16,
       "search_hidden": null,
-      "route_slug": "toronto"
+      "route_slug": "toronto",
+      "lat": 43.7,
+      "lon": -79.42
     },
     {
       "id": "beijing-cn",
@@ -317,7 +345,9 @@
       ],
       "search_priority": 16,
       "search_hidden": null,
-      "route_slug": "beijing"
+      "route_slug": "beijing",
+      "lat": 39.91,
+      "lon": 116.4
     },
     {
       "id": "shanghai-cn",
@@ -337,7 +367,9 @@
       ],
       "search_priority": 16,
       "search_hidden": null,
-      "route_slug": "shanghai"
+      "route_slug": "shanghai",
+      "lat": 31.22,
+      "lon": 121.46
     },
     {
       "id": "münchen-de",
@@ -358,7 +390,9 @@
       ],
       "search_priority": 16,
       "search_hidden": false,
-      "route_slug": "munich"
+      "route_slug": "munich",
+      "lat": 48.14,
+      "lon": 11.58
     },
     {
       "id": "kairo-eg",
@@ -379,7 +413,9 @@
       ],
       "search_priority": 16,
       "search_hidden": "cairo",
-      "route_slug": "kairo"
+      "route_slug": "kairo",
+      "lat": 30.06,
+      "lon": 31.25
     },
     {
       "id": "seoul-kr",
@@ -399,7 +435,9 @@
       ],
       "search_priority": 16,
       "search_hidden": null,
-      "route_slug": "seoul"
+      "route_slug": "seoul",
+      "lat": 37.57,
+      "lon": 126.98
     },
     {
       "id": "mexico-city-mx",
@@ -420,7 +458,9 @@
       ],
       "search_priority": 16,
       "search_hidden": "mexico-city",
-      "route_slug": "mexico-city"
+      "route_slug": "mexico-city",
+      "lat": 19.43,
+      "lon": -99.13
     },
     {
       "id": "singapore-sg",
@@ -440,7 +480,9 @@
       ],
       "search_priority": 16,
       "search_hidden": false,
-      "route_slug": "singapore"
+      "route_slug": "singapore",
+      "lat": 1.29,
+      "lon": 103.85
     },
     {
       "id": "chicago-us",
@@ -460,7 +502,9 @@
       ],
       "search_priority": 16,
       "search_hidden": null,
-      "route_slug": "chicago"
+      "route_slug": "chicago",
+      "lat": 41.85,
+      "lon": -87.65
     },
     {
       "id": "los-angeles-us",
@@ -480,7 +524,9 @@
       ],
       "search_priority": 16,
       "search_hidden": false,
-      "route_slug": "los-angeles"
+      "route_slug": "los-angeles",
+      "lat": 34.05,
+      "lon": -118.24
     },
     {
       "id": "dublin-ie",
@@ -500,7 +546,9 @@
       ],
       "search_priority": 15,
       "search_hidden": false,
-      "route_slug": "dublin"
+      "route_slug": "dublin",
+      "lat": 53.33,
+      "lon": -6.25
     },
     {
       "id": "rio-de-janeiro-br",
@@ -521,7 +569,9 @@
       ],
       "search_priority": 14,
       "search_hidden": "rio-de-janeiro",
-      "route_slug": "rio-de-janeiro"
+      "route_slug": "rio-de-janeiro",
+      "lat": -22.91,
+      "lon": -43.18
     },
     {
       "id": "montréal-ca",
@@ -542,7 +592,9 @@
       ],
       "search_priority": 14,
       "search_hidden": "montreal",
-      "route_slug": "montréal"
+      "route_slug": "montréal",
+      "lat": 45.51,
+      "lon": -73.59
     },
     {
       "id": "vancouver-ca",
@@ -562,7 +614,9 @@
       ],
       "search_priority": 14,
       "search_hidden": null,
-      "route_slug": "vancouver"
+      "route_slug": "vancouver",
+      "lat": 49.25,
+      "lon": -123.12
     },
     {
       "id": "zürich-ch",
@@ -574,8 +628,8 @@
       "type": "abroad_city",
       "label": "Zürich · Zürich, Schweiz",
       "aliases": [
-        "Zürich",
-        "Zurich"
+        "Zurich",
+        "Zürich"
       ],
       "tags": [
         "abroad",
@@ -583,7 +637,9 @@
       ],
       "search_priority": 14,
       "search_hidden": false,
-      "route_slug": "zurich"
+      "route_slug": "zurich",
+      "lat": 47.37,
+      "lon": 8.55
     },
     {
       "id": "santiago-cl",
@@ -603,7 +659,9 @@
       ],
       "search_priority": 14,
       "search_hidden": null,
-      "route_slug": "santiago"
+      "route_slug": "santiago",
+      "lat": -33.46,
+      "lon": -70.65
     },
     {
       "id": "bogotá-co",
@@ -624,7 +682,9 @@
       ],
       "search_priority": 14,
       "search_hidden": "bogota",
-      "route_slug": "bogotá"
+      "route_slug": "bogotá",
+      "lat": 4.61,
+      "lon": -74.08
     },
     {
       "id": "frankfurt-de",
@@ -644,7 +704,9 @@
       ],
       "search_priority": 14,
       "search_hidden": false,
-      "route_slug": "frankfurt"
+      "route_slug": "frankfurt",
+      "lat": 50.12,
+      "lon": 8.68
     },
     {
       "id": "glasgow-gb",
@@ -664,7 +726,9 @@
       ],
       "search_priority": 14,
       "search_hidden": false,
-      "route_slug": "glasgow"
+      "route_slug": "glasgow",
+      "lat": 55.87,
+      "lon": -4.26
     },
     {
       "id": "hongkong-hk",
@@ -685,7 +749,9 @@
       ],
       "search_priority": 14,
       "search_hidden": "hong-kong",
-      "route_slug": "hongkong"
+      "route_slug": "hongkong",
+      "lat": 22.28,
+      "lon": 114.17
     },
     {
       "id": "bali-id",
@@ -706,7 +772,9 @@
       ],
       "search_priority": 14,
       "search_hidden": "bali",
-      "route_slug": "bali"
+      "route_slug": "bali",
+      "lat": -8.65,
+      "lon": 115.22
     },
     {
       "id": "jakarta-id",
@@ -726,7 +794,9 @@
       ],
       "search_priority": 14,
       "search_hidden": null,
-      "route_slug": "jakarta"
+      "route_slug": "jakarta",
+      "lat": -6.21,
+      "lon": 106.85
     },
     {
       "id": "reykjavík-is",
@@ -747,7 +817,9 @@
       ],
       "search_priority": 14,
       "search_hidden": false,
-      "route_slug": "reykjavik"
+      "route_slug": "reykjavik",
+      "lat": 64.14,
+      "lon": -21.9
     },
     {
       "id": "osaka-jp",
@@ -767,7 +839,9 @@
       ],
       "search_priority": 14,
       "search_hidden": null,
-      "route_slug": "osaka"
+      "route_slug": "osaka",
+      "lat": 34.69,
+      "lon": 135.5
     },
     {
       "id": "auckland-nz",
@@ -787,7 +861,9 @@
       ],
       "search_priority": 14,
       "search_hidden": null,
-      "route_slug": "auckland"
+      "route_slug": "auckland",
+      "lat": -36.85,
+      "lon": 174.76
     },
     {
       "id": "lima-pe",
@@ -807,7 +883,9 @@
       ],
       "search_priority": 14,
       "search_hidden": null,
-      "route_slug": "lima"
+      "route_slug": "lima",
+      "lat": -12.04,
+      "lon": -77.03
     },
     {
       "id": "manila-ph",
@@ -827,7 +905,9 @@
       ],
       "search_priority": 14,
       "search_hidden": null,
-      "route_slug": "manila"
+      "route_slug": "manila",
+      "lat": 14.6,
+      "lon": 120.98
     },
     {
       "id": "doha-qa",
@@ -847,7 +927,9 @@
       ],
       "search_priority": 14,
       "search_hidden": null,
-      "route_slug": "doha"
+      "route_slug": "doha",
+      "lat": 25.29,
+      "lon": 51.53
     },
     {
       "id": "riyadh-sa",
@@ -867,7 +949,9 @@
       ],
       "search_priority": 14,
       "search_hidden": null,
-      "route_slug": "riyadh"
+      "route_slug": "riyadh",
+      "lat": 24.69,
+      "lon": 46.72
     },
     {
       "id": "boston-us",
@@ -887,7 +971,9 @@
       ],
       "search_priority": 14,
       "search_hidden": null,
-      "route_slug": "boston"
+      "route_slug": "boston",
+      "lat": 42.36,
+      "lon": -71.06
     },
     {
       "id": "san-francisco-us",
@@ -908,7 +994,9 @@
       ],
       "search_priority": 14,
       "search_hidden": "san-francisco",
-      "route_slug": "san-francisco"
+      "route_slug": "san-francisco",
+      "lat": 37.77,
+      "lon": -122.42
     },
     {
       "id": "seattle-us",
@@ -928,7 +1016,9 @@
       ],
       "search_priority": 14,
       "search_hidden": null,
-      "route_slug": "seattle"
+      "route_slug": "seattle",
+      "lat": 47.61,
+      "lon": -122.33
     },
     {
       "id": "washington-us",
@@ -949,7 +1039,9 @@
       ],
       "search_priority": 14,
       "search_hidden": "washington",
-      "route_slug": "washington"
+      "route_slug": "washington",
+      "lat": 38.9,
+      "lon": -77.04
     },
     {
       "id": "johannesburg-za",
@@ -969,7 +1061,9 @@
       ],
       "search_priority": 14,
       "search_hidden": null,
-      "route_slug": "johannesburg"
+      "route_slug": "johannesburg",
+      "lat": -26.2,
+      "lon": 28.04
     },
     {
       "id": "kapstaden-za",
@@ -990,7 +1084,9 @@
       ],
       "search_priority": 14,
       "search_hidden": "cape-town",
-      "route_slug": "kapstaden"
+      "route_slug": "kapstaden",
+      "lat": -33.93,
+      "lon": 18.42
     },
     {
       "id": "abu-dhabi-ae",
@@ -1010,7 +1106,9 @@
       ],
       "search_priority": 12,
       "search_hidden": "abu-dhabi",
-      "route_slug": "abu-dhabi"
+      "route_slug": "abu-dhabi",
+      "lat": 24.45,
+      "lon": 54.4
     },
     {
       "id": "brisbane-au",
@@ -1030,7 +1128,9 @@
       ],
       "search_priority": 12,
       "search_hidden": null,
-      "route_slug": "brisbane"
+      "route_slug": "brisbane",
+      "lat": -27.47,
+      "lon": 153.03
     },
     {
       "id": "genève-ch",
@@ -1042,8 +1142,8 @@
       "type": "abroad_city",
       "label": "Genève · Genève, Schweiz",
       "aliases": [
-        "Geneve",
         "Geneva",
+        "Geneve",
         "Genève"
       ],
       "tags": [
@@ -1052,7 +1152,9 @@
       ],
       "search_priority": 12,
       "search_hidden": false,
-      "route_slug": "geneva"
+      "route_slug": "geneva",
+      "lat": 46.2,
+      "lon": 6.15
     },
     {
       "id": "sevilla-es",
@@ -1073,7 +1175,9 @@
       ],
       "search_priority": 12,
       "search_hidden": false,
-      "route_slug": "sevilla"
+      "route_slug": "sevilla",
+      "lat": 37.38,
+      "lon": -5.97
     },
     {
       "id": "valencia-es",
@@ -1093,7 +1197,9 @@
       ],
       "search_priority": 12,
       "search_hidden": false,
-      "route_slug": "valencia"
+      "route_slug": "valencia",
+      "lat": 39.47,
+      "lon": -0.38
     },
     {
       "id": "marseille-fr",
@@ -1113,7 +1219,9 @@
       ],
       "search_priority": 12,
       "search_hidden": false,
-      "route_slug": "marseille"
+      "route_slug": "marseille",
+      "lat": 43.3,
+      "lon": 5.38
     },
     {
       "id": "edinburgh-gb",
@@ -1133,7 +1241,9 @@
       ],
       "search_priority": 12,
       "search_hidden": false,
-      "route_slug": "edinburgh"
+      "route_slug": "edinburgh",
+      "lat": 55.95,
+      "lon": -3.2
     },
     {
       "id": "florens-it",
@@ -1155,7 +1265,9 @@
       ],
       "search_priority": 12,
       "search_hidden": false,
-      "route_slug": "florence"
+      "route_slug": "florence",
+      "lat": 43.77,
+      "lon": 11.25
     },
     {
       "id": "neapel-it",
@@ -1177,7 +1289,9 @@
       ],
       "search_priority": 12,
       "search_hidden": false,
-      "route_slug": "naples"
+      "route_slug": "naples",
+      "lat": 40.85,
+      "lon": 14.27
     },
     {
       "id": "kyoto-jp",
@@ -1197,7 +1311,9 @@
       ],
       "search_priority": 12,
       "search_hidden": null,
-      "route_slug": "kyoto"
+      "route_slug": "kyoto",
+      "lat": 35.02,
+      "lon": 135.75
     },
     {
       "id": "nairobi-ke",
@@ -1217,7 +1333,9 @@
       ],
       "search_priority": 12,
       "search_hidden": null,
-      "route_slug": "nairobi"
+      "route_slug": "nairobi",
+      "lat": -1.28,
+      "lon": 36.82
     },
     {
       "id": "marrakech-ma",
@@ -1237,7 +1355,9 @@
       ],
       "search_priority": 12,
       "search_hidden": null,
-      "route_slug": "marrakech"
+      "route_slug": "marrakech",
+      "lat": 31.63,
+      "lon": -8.0
     },
     {
       "id": "cancún-mx",
@@ -1258,7 +1378,9 @@
       ],
       "search_priority": 12,
       "search_hidden": "cancun",
-      "route_slug": "cancún"
+      "route_slug": "cancún",
+      "lat": 21.17,
+      "lon": -86.85
     },
     {
       "id": "wellington-nz",
@@ -1278,7 +1400,9 @@
       ],
       "search_priority": 12,
       "search_hidden": null,
-      "route_slug": "wellington"
+      "route_slug": "wellington",
+      "lat": -41.29,
+      "lon": 174.78
     },
     {
       "id": "kraków-pl",
@@ -1290,9 +1414,9 @@
       "type": "abroad_city",
       "label": "Kraków · Lillpolen, Polen",
       "aliases": [
+        "Cracow",
         "Krakow",
-        "Kraków",
-        "Cracow"
+        "Kraków"
       ],
       "tags": [
         "abroad",
@@ -1300,7 +1424,9 @@
       ],
       "search_priority": 12,
       "search_hidden": false,
-      "route_slug": "krakow"
+      "route_slug": "krakow",
+      "lat": 50.06,
+      "lon": 19.94
     },
     {
       "id": "jeddah-sa",
@@ -1320,7 +1446,9 @@
       ],
       "search_priority": 12,
       "search_hidden": null,
-      "route_slug": "jeddah"
+      "route_slug": "jeddah",
+      "lat": 21.49,
+      "lon": 39.19
     },
     {
       "id": "las-vegas-us",
@@ -1340,7 +1468,9 @@
       ],
       "search_priority": 12,
       "search_hidden": "las-vegas",
-      "route_slug": "las-vegas"
+      "route_slug": "las-vegas",
+      "lat": 36.17,
+      "lon": -115.14
     },
     {
       "id": "miami-us",
@@ -1360,7 +1490,9 @@
       ],
       "search_priority": 12,
       "search_hidden": false,
-      "route_slug": "miami"
+      "route_slug": "miami",
+      "lat": 25.77,
+      "lon": -80.19
     },
     {
       "id": "orlando-us",
@@ -1380,7 +1512,9 @@
       ],
       "search_priority": 12,
       "search_hidden": null,
-      "route_slug": "orlando"
+      "route_slug": "orlando",
+      "lat": 28.54,
+      "lon": -81.38
     },
     {
       "id": "dubai-ae",
@@ -1399,7 +1533,10 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 25.08,
+      "lon": 55.31,
+      "route_slug": "dubai"
     },
     {
       "id": "wien-at",
@@ -1419,7 +1556,9 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 48.21,
+      "lon": 16.37
     },
     {
       "id": "bryssel-be",
@@ -1441,48 +1580,9 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
-    },
-    {
-      "id": "gen-ve-ch",
-      "canonical_id": "gen-ve-ch",
-      "name": "Genève",
-      "region": "Genève",
-      "country_name_sv": "Schweiz",
-      "country": "CH",
-      "type": "abroad_city",
-      "label": "Genève · Genève, Schweiz",
-      "aliases": [
-        "Genève",
-        "Geneva",
-        "Geneve"
-      ],
-      "tags": [
-        "abroad",
-        "seed"
-      ],
-      "search_priority": 10,
-      "search_hidden": true
-    },
-    {
-      "id": "z-rich-ch",
-      "canonical_id": "z-rich-ch",
-      "name": "Zürich",
-      "region": "Zürich",
-      "country_name_sv": "Schweiz",
-      "country": "CH",
-      "type": "abroad_city",
-      "label": "Zürich · Zürich, Schweiz",
-      "aliases": [
-        "Zürich",
-        "Zurich"
-      ],
-      "tags": [
-        "abroad",
-        "seed"
-      ],
-      "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 50.85,
+      "lon": 4.35
     },
     {
       "id": "prag-cz",
@@ -1503,7 +1603,9 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 50.09,
+      "lon": 14.42
     },
     {
       "id": "hamburg-de",
@@ -1522,7 +1624,9 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 53.55,
+      "lon": 9.99
     },
     {
       "id": "alicante-es",
@@ -1541,7 +1645,10 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 38.35,
+      "lon": -0.48,
+      "route_slug": "alicante"
     },
     {
       "id": "madrid-es",
@@ -1560,7 +1667,9 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 40.42,
+      "lon": -3.7
     },
     {
       "id": "m-laga-es",
@@ -1580,7 +1689,10 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 36.72,
+      "lon": -4.42,
+      "route_slug": "malaga"
     },
     {
       "id": "palma-es",
@@ -1599,7 +1711,9 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 39.57,
+      "lon": 2.65
     },
     {
       "id": "nice-fr",
@@ -1618,7 +1732,10 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 43.7,
+      "lon": 7.27,
+      "route_slug": "nice"
     },
     {
       "id": "manchester-gb",
@@ -1637,7 +1754,9 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 53.48,
+      "lon": -2.24
     },
     {
       "id": "aten-gr",
@@ -1658,7 +1777,10 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 37.98,
+      "lon": 23.73,
+      "route_slug": "aten"
     },
     {
       "id": "chania-gr",
@@ -1678,7 +1800,9 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 35.51,
+      "lon": 24.03
     },
     {
       "id": "rhodos-gr",
@@ -1697,7 +1821,10 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 36.43,
+      "lon": 28.22,
+      "route_slug": "rhodos"
     },
     {
       "id": "dubrovnik-hr",
@@ -1716,7 +1843,9 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 42.65,
+      "lon": 18.09
     },
     {
       "id": "split-hr",
@@ -1735,7 +1864,10 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 43.51,
+      "lon": 16.44,
+      "route_slug": "split"
     },
     {
       "id": "budapest-hu",
@@ -1754,7 +1886,9 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 47.5,
+      "lon": 19.04
     },
     {
       "id": "bologna-it",
@@ -1774,7 +1908,9 @@
       ],
       "search_priority": 10,
       "search_hidden": false,
-      "route_slug": "bologna"
+      "route_slug": "bologna",
+      "lat": 44.49,
+      "lon": 11.34
     },
     {
       "id": "milano-it",
@@ -1794,7 +1930,9 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 45.46,
+      "lon": 9.19
     },
     {
       "id": "palermo-it",
@@ -1814,7 +1952,9 @@
       ],
       "search_priority": 10,
       "search_hidden": false,
-      "route_slug": "palermo"
+      "route_slug": "palermo",
+      "lat": 38.12,
+      "lon": 13.36
     },
     {
       "id": "rom-it",
@@ -1827,8 +1967,8 @@
       "label": "Rom · Lazio, Italien",
       "aliases": [
         "Rom",
-        "Rome",
-        "Roma"
+        "Roma",
+        "Rome"
       ],
       "tags": [
         "abroad",
@@ -1836,7 +1976,9 @@
       ],
       "search_priority": 18,
       "search_hidden": false,
-      "route_slug": "rome"
+      "route_slug": "rom",
+      "lat": 41.89,
+      "lon": 12.51
     },
     {
       "id": "venedig-it",
@@ -1857,7 +1999,9 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 45.44,
+      "lon": 12.33
     },
     {
       "id": "tokyo-jp",
@@ -1876,7 +2020,9 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 35.69,
+      "lon": 139.69
     },
     {
       "id": "amsterdam-nl",
@@ -1895,27 +2041,9 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
-    },
-    {
-      "id": "krak-w-pl",
-      "canonical_id": "krak-w-pl",
-      "name": "Kraków",
-      "region": "Lillpolen",
-      "country_name_sv": "Polen",
-      "country": "PL",
-      "type": "abroad_city",
-      "label": "Kraków · Lillpolen, Polen",
-      "aliases": [
-        "Kraków",
-        "Krakow"
-      ],
-      "tags": [
-        "abroad",
-        "seed"
-      ],
-      "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 52.37,
+      "lon": 4.89
     },
     {
       "id": "warszawa-pl",
@@ -1935,7 +2063,9 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 52.23,
+      "lon": 21.01
     },
     {
       "id": "lissabon-pt",
@@ -1956,7 +2086,10 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 38.72,
+      "lon": -9.13,
+      "route_slug": "lissabon"
     },
     {
       "id": "porto-pt",
@@ -1975,7 +2108,9 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 41.15,
+      "lon": -8.61
     },
     {
       "id": "bangkok-th",
@@ -1994,7 +2129,10 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 13.75,
+      "lon": 100.5,
+      "route_slug": "bangkok"
     },
     {
       "id": "phuket-th",
@@ -2013,7 +2151,10 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 7.89,
+      "lon": 98.4,
+      "route_slug": "phuket"
     },
     {
       "id": "antalya-tr",
@@ -2032,7 +2173,10 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 36.91,
+      "lon": 30.7,
+      "route_slug": "antalya"
     },
     {
       "id": "newark-us",
@@ -2051,29 +2195,405 @@
         "seed"
       ],
       "search_priority": 10,
-      "search_hidden": true
+      "search_hidden": true,
+      "lat": 40.74,
+      "lon": -74.17
     },
     {
-      "id": "rome-it",
-      "canonical_id": "rome-it-en",
-      "name": "Rome",
-      "region": "Lazio",
-      "country_name_sv": "Italien",
-      "country": "IT",
+      "id": "mallorca-es",
+      "canonical_id": "mallorca-es",
+      "name": "Mallorca",
+      "region": "Mallorca",
+      "country_name_sv": "Spanien",
+      "country": "ES",
       "type": "abroad_city",
-      "label": "Rome · Lazio, Italien",
+      "label": "Mallorca · Spanien",
       "aliases": [
-        "Rome",
-        "Roma",
-        "Rom"
+        "Mallorca"
       ],
       "tags": [
         "abroad",
-        "seed",
-        "alias"
+        "holiday"
       ],
-      "search_priority": 9,
-      "search_hidden": true
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "mallorca",
+      "lat": 39.62,
+      "lon": 2.98
+    },
+    {
+      "id": "gran-canaria-es",
+      "canonical_id": "gran-canaria-es",
+      "name": "Gran Canaria",
+      "region": "Gran Canaria",
+      "country_name_sv": "Spanien",
+      "country": "ES",
+      "type": "abroad_city",
+      "label": "Gran Canaria · Spanien",
+      "aliases": [
+        "Gran Canaria"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "gran-canaria",
+      "lat": 27.77,
+      "lon": -15.58
+    },
+    {
+      "id": "teneriffa-es",
+      "canonical_id": "teneriffa-es",
+      "name": "Teneriffa",
+      "region": "Teneriffa",
+      "country_name_sv": "Spanien",
+      "country": "ES",
+      "type": "abroad_city",
+      "label": "Teneriffa · Spanien",
+      "aliases": [
+        "Teneriffa"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "teneriffa",
+      "lat": 28.1,
+      "lon": -16.72
+    },
+    {
+      "id": "lanzarote-es",
+      "canonical_id": "lanzarote-es",
+      "name": "Lanzarote",
+      "region": "Lanzarote",
+      "country_name_sv": "Spanien",
+      "country": "ES",
+      "type": "abroad_city",
+      "label": "Lanzarote · Spanien",
+      "aliases": [
+        "Lanzarote"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "lanzarote",
+      "lat": 28.96,
+      "lon": -13.6
+    },
+    {
+      "id": "fuerteventura-es",
+      "canonical_id": "fuerteventura-es",
+      "name": "Fuerteventura",
+      "region": "Fuerteventura",
+      "country_name_sv": "Spanien",
+      "country": "ES",
+      "type": "abroad_city",
+      "label": "Fuerteventura · Spanien",
+      "aliases": [
+        "Fuerteventura"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "fuerteventura",
+      "lat": 28.74,
+      "lon": -13.87
+    },
+    {
+      "id": "kreta-gr",
+      "canonical_id": "kreta-gr",
+      "name": "Kreta",
+      "region": "Kreta",
+      "country_name_sv": "Grekland",
+      "country": "GR",
+      "type": "abroad_city",
+      "label": "Kreta · Grekland",
+      "aliases": [
+        "Kreta"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "kreta",
+      "lat": 35.34,
+      "lon": 25.13
+    },
+    {
+      "id": "kos-gr",
+      "canonical_id": "kos-gr",
+      "name": "Kos",
+      "region": "Kos",
+      "country_name_sv": "Grekland",
+      "country": "GR",
+      "type": "abroad_city",
+      "label": "Kos · Grekland",
+      "aliases": [
+        "Kos"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "kos",
+      "lat": 36.89,
+      "lon": 27.29
+    },
+    {
+      "id": "santorini-gr",
+      "canonical_id": "santorini-gr",
+      "name": "Santorini",
+      "region": "Santorini",
+      "country_name_sv": "Grekland",
+      "country": "GR",
+      "type": "abroad_city",
+      "label": "Santorini · Grekland",
+      "aliases": [
+        "Santorini"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "santorini",
+      "lat": 36.42,
+      "lon": 25.43
+    },
+    {
+      "id": "cypern-cy",
+      "canonical_id": "cypern-cy",
+      "name": "Cypern",
+      "region": "Cypern",
+      "country_name_sv": "Cypern",
+      "country": "CY",
+      "type": "abroad_city",
+      "label": "Cypern · Cypern",
+      "aliases": [
+        "Cypern"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "cypern",
+      "lat": 34.99,
+      "lon": 34.0
+    },
+    {
+      "id": "malta-mt",
+      "canonical_id": "malta-mt",
+      "name": "Malta",
+      "region": "Malta",
+      "country_name_sv": "Malta",
+      "country": "MT",
+      "type": "abroad_city",
+      "label": "Malta · Malta",
+      "aliases": [
+        "Malta"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "malta",
+      "lat": 35.9,
+      "lon": 14.51
+    },
+    {
+      "id": "alanya-tr",
+      "canonical_id": "alanya-tr",
+      "name": "Alanya",
+      "region": "Alanya",
+      "country_name_sv": "Turkiet",
+      "country": "TR",
+      "type": "abroad_city",
+      "label": "Alanya · Turkiet",
+      "aliases": [
+        "Alanya"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "alanya",
+      "lat": 36.54,
+      "lon": 32.0
+    },
+    {
+      "id": "hurghada-eg",
+      "canonical_id": "hurghada-eg",
+      "name": "Hurghada",
+      "region": "Hurghada",
+      "country_name_sv": "Egypten",
+      "country": "EG",
+      "type": "abroad_city",
+      "label": "Hurghada · Egypten",
+      "aliases": [
+        "Hurghada"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "hurghada",
+      "lat": 27.26,
+      "lon": 33.81
+    },
+    {
+      "id": "krabi-th",
+      "canonical_id": "krabi-th",
+      "name": "Krabi",
+      "region": "Krabi",
+      "country_name_sv": "Thailand",
+      "country": "TH",
+      "type": "abroad_city",
+      "label": "Krabi · Thailand",
+      "aliases": [
+        "Krabi"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "krabi",
+      "lat": 8.06,
+      "lon": 98.92
+    },
+    {
+      "id": "koh-samui-th",
+      "canonical_id": "koh-samui-th",
+      "name": "Koh Samui",
+      "region": "Koh Samui",
+      "country_name_sv": "Thailand",
+      "country": "TH",
+      "type": "abroad_city",
+      "label": "Koh Samui · Thailand",
+      "aliases": [
+        "Koh Samui"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "koh-samui",
+      "lat": 9.51,
+      "lon": 100.01
+    },
+    {
+      "id": "maldiverna-mv",
+      "canonical_id": "maldiverna-mv",
+      "name": "Maldiverna",
+      "region": "Maldiverna",
+      "country_name_sv": "Maldiverna",
+      "country": "MV",
+      "type": "abroad_city",
+      "label": "Maldiverna · Maldiverna",
+      "aliases": [
+        "Maldiverna"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "maldiverna",
+      "lat": 4.18,
+      "lon": 73.51
+    },
+    {
+      "id": "zanzibar-tz",
+      "canonical_id": "zanzibar-tz",
+      "name": "Zanzibar",
+      "region": "Zanzibar",
+      "country_name_sv": "Tanzania",
+      "country": "TZ",
+      "type": "abroad_city",
+      "label": "Zanzibar · Tanzania",
+      "aliases": [
+        "Zanzibar"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "zanzibar",
+      "lat": -6.16,
+      "lon": 39.19
+    },
+    {
+      "id": "algarve-pt",
+      "canonical_id": "algarve-pt",
+      "name": "Algarve",
+      "region": "Algarve",
+      "country_name_sv": "Portugal",
+      "country": "PT",
+      "type": "abroad_city",
+      "label": "Algarve · Portugal",
+      "aliases": [
+        "Algarve"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "algarve",
+      "lat": 37.09,
+      "lon": -8.25
+    },
+    {
+      "id": "madeira-pt",
+      "canonical_id": "madeira-pt",
+      "name": "Madeira",
+      "region": "Madeira",
+      "country_name_sv": "Portugal",
+      "country": "PT",
+      "type": "abroad_city",
+      "label": "Madeira · Portugal",
+      "aliases": [
+        "Madeira"
+      ],
+      "tags": [
+        "abroad",
+        "holiday"
+      ],
+      "search_priority": 30,
+      "search_hidden": false,
+      "route_slug": "madeira",
+      "lat": 32.65,
+      "lon": -16.91
     }
   ]
 }

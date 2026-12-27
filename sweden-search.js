@@ -17,9 +17,8 @@
 
   function normalizeFolded(value) {
     return normalizeStrict(value)
-      .replace(/å/g, "a")
-      .replace(/ä/g, "a")
-      .replace(/ö/g, "o");
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
   }
 
   function typeWeight(type) {

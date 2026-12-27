@@ -3,92 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>uv.nu – UV-index Sverige</title>
-  <meta name="description" content="Aktuellt UV-index för Sverige. Se när solskydd rekommenderas, dagens topp och UV-prognos timme för timme.">
+  <title>UV-index idag i Sverige och världen – uv.nu</title>
+  <meta name="description" content="Se UV-index just nu där du är. Sök på orter i Sverige och hela världen, med prognos timme för timme och när du behöver solskydd.">
   <link rel="canonical" href="https://uv.nu/">
   <meta name="theme-color" content="#f7f4ee">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="uv.nu">
-  <meta property="og:title" content="uv.nu – UV-index Sverige">
-  <meta property="og:description" content="Aktuellt UV-index för Sverige. Se när solskydd rekommenderas, dagens topp och UV-prognos timme för timme.">
-  <meta property="og:url" content="https://uv.nu/">
+  <meta property="og:site_name" content="uv.nu">
+  <meta property="og:locale" content="sv_SE">
   <meta property="og:type" content="website">
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "uv.nu – UV-index Sverige", "url": "https://uv.nu/", "applicationCategory": "WeatherApplication", "operatingSystem": "Any", "description": "Aktuellt UV-index för Sverige. Se när solskydd rekommenderas, dagens topp och UV-prognos timme för timme."}</script>
+  <meta property="og:title" content="UV-index idag i Sverige och världen – uv.nu">
+  <meta property="og:description" content="Se UV-index just nu där du är. Sök på orter i Sverige och hela världen, med prognos timme för timme och när du behöver solskydd.">
+  <meta property="og:url" content="https://uv.nu/">
+  <meta property="og:image" content="https://uv.nu/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://uv.nu/#website","name":"uv.nu","url":"https://uv.nu/","inLanguage":"sv","description":"Se UV-index just nu där du är. Sök på orter i Sverige och hela världen, med prognos timme för timme och när du behöver solskydd."},{"@type":"WebApplication","@id":"https://uv.nu/#app","name":"uv.nu","url":"https://uv.nu/","inLanguage":"sv","applicationCategory":"WeatherApplication","operatingSystem":"Any","isAccessibleForFree":true}]}</script>
 </head>
 <body>
   <div class="page">
-    <div id="install-banner" class="banner" aria-live="polite">
-      <div><div class="banner-title">Lägg till uv.nu på hemskärmen</div><div id="install-copy" class="banner-copy"></div></div>
+    <div id="install-banner" class="banner" hidden>
+      <div><strong>Lägg till uv.nu på hemskärmen</strong><div id="install-copy" class="banner-copy"></div></div>
+      <button id="install-btn" class="ghost-btn" type="button" hidden>Installera</button>
       <button id="install-close" class="text-btn" type="button">Stäng</button>
     </div>
-
     <header class="topbar">
-      <a class="brand" href="./" aria-label="uv.nu startsida" style="text-decoration:none">
-        <div class="brand-mark" aria-hidden="true"></div>
-        <div><div class="brand-title">uv.nu</div><div class="brand-sub">UV-index för Sverige och fler platser</div></div>
-      </a>
-      <button id="location-btn" class="pill-btn" type="button" aria-haspopup="dialog"><span class="muted">Plats</span><span id="location-label" class="value">Stockholm</span></button>
+      <a class="brand" href="./" aria-label="uv.nu startsida"><span class="brand-mark" aria-hidden="true"></span><span><span class="brand-title">uv.nu</span><span class="brand-sub">UV-index i Sverige och världen</span></span></a>
+      <div class="topbar-actions">
+        <button id="location-btn" class="pill-btn" type="button" aria-haspopup="dialog"><span class="muted">Sök plats</span><span id="location-label" class="value">Stockholm</span></button>
+        <button id="gps-btn-top" class="pill-btn" type="button">Min position</button>
+      </div>
     </header>
-
     <main>
-      <section class="card hero">
-        <div class="hero-top">
-          <div>
-            <div class="eyebrow">Uppdaterad <span id="updated-at">–</span></div>
-            <h1 class="page-title">UV-index idag</h1>
-            <p class="visually-hidden">Aktuellt UV-index för Sverige och fler platser, med dagens topp, molnighet och tydliga rekommendationer.</p>
-          </div>
-        </div>
+      <section id="hero" class="card hero">
+        <div class="hero-top"><h1 id="page-title" class="page-title">UV-index idag</h1><span id="local-time" class="eyebrow"></span></div>
         <div class="hero-main">
           <div>
             <div id="uv-number" class="uv-number">–</div>
-            <div id="hero-status" class="hero-status">Hämtar data…</div>
-            <div id="hero-copy" class="hero-copy">Vi hämtar dagens UV-index och molnighet för vald plats.</div>
+            <p id="hero-status" class="hero-status">Hämtar prognos…</p>
+            <p id="hero-copy" class="hero-copy" role="status"><noscript>Slå på JavaScript för att se prognosen.</noscript></p>
           </div>
-          <div class="hero-stats">
-            <div class="stat-row"><div class="label">Skydd</div><div id="protect-value" class="value">–</div></div>
-            <div class="stat-row"><div class="label">Dagens topp</div><div id="peak-value" class="value">–</div></div>
-            <div class="stat-row"><div class="label">Molnighet nu</div><div id="cloud-value" class="value">–</div></div>
-          </div>
+          <dl class="hero-stats">
+            <div class="stat-row"><dt>Skydd idag</dt><dd id="protect-value">–</dd></div>
+            <div class="stat-row"><dt>Högst idag</dt><dd id="peak-value">–</dd></div>
+            <div class="stat-row"><dt>Moln nu</dt><dd id="cloud-value">–</dd></div>
+          </dl>
         </div>
-        <div class="scale">
-          <div class="scale-track"><div id="scale-marker" class="scale-marker" style="left:0%"></div></div>
-          <div class="scale-labels">
-            <div class="scale-low"><strong>1–2</strong>Låg</div><div class="scale-moderate"><strong>3–5</strong>Måttlig</div><div class="scale-high"><strong>6–7</strong>Hög</div><div class="scale-very-high"><strong>8–10</strong>Mycket hög</div><div class="scale-extreme"><strong>11+</strong>Extrem</div>
-          </div>
+        <div class="scale" aria-hidden="true">
+          <div class="scale-track"><span id="scale-marker" class="scale-marker" hidden></span></div>
+          <div class="scale-labels"><span><b>0–2</b>Låg</span><span><b>3–5</b>Måttlig</span><span><b>6–7</b>Hög</span><span><b>8–10</b>Mycket hög</span><span><b>11+</b>Extrem</span></div>
+        </div>
+        <p class="source-line">Från UV-index 3 behöver de flesta skydda sig. <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a></p>
+      </section>
+      <section class="card">
+        <div class="chart-head"><h2 class="section-title">Timme för timme</h2><span id="chart-note" class="chart-note"></span></div>
+        <div id="chart-bars" class="chart-wrap"></div>
+      </section>
+      <section class="card">
+        <h2 class="section-title">Kommande dagar</h2>
+        <ol id="days" class="days"></ol>
+      </section>
+      <section class="card">
+        <h2 class="section-title">Råd för idag</h2>
+        <div id="tips-grid" class="tips-grid"></div>
+      </section>
+      <section class="card text-card map-card">
+        <div>
+          <h2 class="section-title">UV i Sverige idag</h2>
+          <p>Kartan visar dagens högsta UV-index. Tryck på en ort för att se timme för timme.</p>
+          <p id="map-note" class="fine" role="status"></p>
+        </div>
+        <div class="map-list">
+          <h3>Fler svenska orter</h3>
+          <ul class="places"><li><a href="./alingsas/">Alingsås</a></li><li><a href="./borlange/">Borlänge</a></li><li><a href="./boras/">Borås</a></li><li><a href="./eskilstuna/">Eskilstuna</a></li><li><a href="./falkenberg/">Falkenberg</a></li><li><a href="./falun/">Falun</a></li><li><a href="./gavle/">Gävle</a></li><li><a href="./goteborg/">Göteborg</a></li><li><a href="./halmstad/">Halmstad</a></li><li><a href="./helsingborg/">Helsingborg</a></li><li><a href="./jonkoping/">Jönköping</a></li><li><a href="./kalmar/">Kalmar</a></li><li><a href="./karlskrona/">Karlskrona</a></li><li><a href="./karlstad/">Karlstad</a></li><li><a href="./kiruna/">Kiruna</a></li><li><a href="./kristianstad/">Kristianstad</a></li><li><a href="./kungalv/">Kungälv</a></li><li><a href="./landskrona/">Landskrona</a></li><li><a href="./lerum/">Lerum</a></li><li><a href="./lidingo/">Lidingö</a></li><li><a href="./linkoping/">Linköping</a></li><li><a href="./lulea/">Luleå</a></li><li><a href="./lund/">Lund</a></li><li><a href="./malmo/">Malmö</a></li><li><a href="./motala/">Motala</a></li><li><a href="./marsta/">Märsta</a></li><li><a href="./nordostra-goteborg/">Nordöstra Göteborg</a></li><li><a href="./norrkoping/">Norrköping</a></li><li><a href="./nykoping/">Nyköping</a></li><li><a href="./skelleftea/">Skellefteå</a></li><li><a href="./skovde/">Skövde</a></li><li><a href="./stockholm/">Stockholm</a></li><li><a href="./sundsvall-och-timra/">Sundsvall och Timrå</a></li><li><a href="./sodertalje/">Södertälje</a></li><li><a href="./trelleborg/">Trelleborg</a></li><li><a href="./trollhattan/">Trollhättan</a></li><li><a href="./tumba/">Tumba</a></li><li><a href="./uddevalla/">Uddevalla</a></li><li><a href="./umea/">Umeå</a></li><li><a href="./upplands-vasby-och-sollentuna/">Upplands Väsby och Sollentuna</a></li><li><a href="./uppsala/">Uppsala</a></li><li><a href="./vallentuna/">Vallentuna</a></li><li><a href="./varberg/">Varberg</a></li><li><a href="./visby/">Visby</a></li><li><a href="./vasterhaninge/">Västerhaninge</a></li><li><a href="./vasteras/">Västerås</a></li><li><a href="./vaxjo/">Växjö</a></li><li><a href="./akersberga/">Åkersberga</a></li><li><a href="./are/">Åre</a></li><li><a href="./angelholm/">Ängelholm</a></li><li><a href="./oland/">Öland</a></li><li><a href="./orebro/">Örebro</a></li><li><a href="./ornskoldsvik/">Örnsköldsvik</a></li><li><a href="./ostersund/">Östersund</a></li></ul>
+        </div>
+        <div id="sweden-map" class="map">
+          <svg viewBox="0 0 300 648" aria-hidden="true"><path d="M184.2 526.2L182.4 527.4L181.4 530.6L179.9 531.1L178.6 532.3L178.1 542.6L180.6 546.5L179.2 547.1L177.9 548.2L177.0 549.9L176.1 553.7L172.6 555.8L171.2 557.3L169.3 560.9L168.3 565.9L166.3 568.1L164.0 568.6L165.4 564.4L167.1 561.0L165.5 558.8L164.4 555.1L163.2 552.4L164.2 549.2L163.7 544.2L163.8 539.2L165.3 536.6L167.0 534.6L169.7 529.9L172.6 526.5L176.6 524.9L178.4 526.3L179.1 523.3L180.5 522.5L181.7 523.3L184.2 526.2ZM128.9 597.8L127.7 600.1L126.8 599.9L126.1 596.8L125.9 588.9L126.3 584.9L131.1 570.6L133.2 569.5L136.2 560.7L137.0 556.9L138.3 553.3L139.1 550.2L139.7 549.0L141.0 549.5L141.7 550.1L140.3 552.0L140.4 554.3L140.3 555.3L136.6 565.6L135.6 572.3L134.3 574.0L128.9 597.8ZM17.1 470.6L18.9 476.5L20.5 477.3L22.7 475.8L24.2 471.5L25.1 465.0L26.1 458.9L24.9 452.4L23.6 446.6L23.5 444.9L26.9 440.1L27.9 436.1L29.0 432.3L30.2 431.1L32.0 430.7L34.1 430.0L36.8 427.5L39.1 424.1L41.0 421.1L41.6 415.0L41.6 411.8L42.4 409.6L43.2 405.2L42.5 400.8L40.1 394.1L37.3 384.7L36.9 379.6L38.1 378.6L40.6 377.8L45.3 377.5L45.8 377.0L46.3 374.7L47.3 371.7L48.5 369.4L49.2 366.3L49.5 363.4L46.9 359.0L43.4 354.6L41.0 353.2L36.8 349.5L33.8 346.3L35.5 334.4L36.8 325.7L37.0 323.5L37.0 320.2L33.0 306.0L33.1 302.8L33.5 300.0L33.0 295.1L32.8 290.8L33.5 289.5L35.1 287.1L33.6 283.3L33.4 283.0L30.5 273.6L35.1 264.3L34.2 259.5L37.0 256.0L42.0 248.0L44.9 243.5L45.4 242.8L47.7 240.8L51.9 238.5L56.6 237.3L58.7 237.3L66.8 238.9L73.0 240.1L74.0 238.9L75.3 236.4L77.0 232.7L77.1 228.7L76.5 222.9L75.6 219.3L71.1 217.0L66.3 213.9L72.2 203.9L76.4 197.0L81.6 186.6L83.2 182.3L84.4 180.5L85.9 164.6L86.9 160.1L87.7 157.7L87.7 155.3L87.2 151.3L85.7 142.1L93.8 141.0L96.5 140.5L99.0 139.3L103.8 136.5L106.2 134.0L104.9 125.5L107.8 122.6L114.9 112.6L122.6 103.0L126.2 99.3L126.6 97.5L126.9 94.7L125.2 90.2L123.5 87.4L120.1 82.2L121.6 78.5L124.1 77.8L127.3 76.3L129.8 73.2L130.2 72.8L134.5 60.4L142.8 54.2L146.2 50.7L151.4 53.3L159.0 57.2L162.5 51.5L163.6 49.4L164.7 46.2L164.3 40.9L164.0 33.9L164.4 31.1L167.5 29.8L169.1 29.5L177.6 32.4L179.8 32.3L183.8 32.7L188.2 34.0L197.6 37.4L201.5 38.8L203.7 39.1L205.6 37.5L209.6 33.5L203.6 30.5L207.6 27.4L209.6 24.4L211.3 20.7L211.9 16.3L211.7 13.9L210.5 12.3L206.9 8.3L215.1 7.7L217.9 7.6L223.8 10.2L224.1 10.8L224.1 12.2L224.3 13.6L230.1 17.2L231.7 19.1L235.3 22.1L236.2 23.6L239.5 25.4L241.8 27.4L244.6 29.0L247.8 31.5L252.1 33.5L255.7 34.1L264.8 37.5L266.4 38.5L269.0 40.9L271.7 43.7L273.5 49.2L276.5 49.5L277.3 51.5L279.9 54.8L283.5 57.7L283.3 58.6L280.5 61.4L280.2 65.0L280.4 69.6L281.4 73.4L281.2 74.5L280.5 75.8L279.7 77.9L279.4 79.7L279.5 80.6L279.7 81.1L281.3 81.1L283.9 81.5L285.5 82.3L286.4 86.7L286.1 87.5L283.9 89.5L283.2 91.0L283.1 93.4L283.5 95.8L284.3 98.7L286.1 101.7L288.5 104.9L290.0 107.5L290.7 109.4L291.1 110.6L290.0 112.2L289.0 115.5L288.8 119.1L288.4 121.5L286.3 124.8L284.8 125.9L284.4 127.7L284.2 130.6L284.6 134.1L284.8 136.4L285.3 138.2L285.9 139.3L289.3 141.3L291.2 145.4L292.4 148.7L294.7 157.2L288.9 158.2L284.6 156.1L282.5 157.2L278.7 157.3L274.4 158.1L272.9 159.8L271.8 160.4L267.8 158.1L264.1 154.1L261.3 157.1L259.5 157.7L258.0 155.0L256.5 154.5L255.8 155.5L255.1 157.8L254.0 159.8L253.8 160.9L253.7 165.7L253.3 166.8L249.7 166.2L249.9 167.5L250.7 168.1L251.1 168.9L249.7 170.0L246.1 169.8L245.7 170.9L246.8 172.7L246.0 174.2L245.2 174.9L240.9 175.8L238.4 175.6L237.7 176.6L237.5 177.8L237.9 179.1L239.0 179.8L239.4 180.7L239.3 182.3L238.4 182.7L235.8 179.6L235.0 179.8L235.6 181.4L237.1 183.1L237.9 184.9L238.7 187.0L238.5 188.7L235.3 193.9L232.4 197.2L230.3 200.2L229.1 203.3L230.6 204.9L232.1 207.3L233.3 211.7L234.6 215.6L237.4 219.3L236.8 221.5L236.2 223.2L231.7 227.0L226.5 232.6L220.9 246.9L219.1 248.8L214.2 251.2L212.4 253.6L208.8 256.5L202.5 258.8L199.6 262.2L198.3 265.6L196.8 265.9L195.4 264.5L193.5 263.5L193.3 265.8L193.4 267.5L190.3 265.0L188.9 267.2L187.8 271.0L183.4 276.1L178.6 275.2L178.1 276.1L179.4 276.7L179.5 277.5L178.7 277.9L177.3 277.9L175.4 278.9L174.1 278.8L173.4 281.2L172.4 284.2L169.8 285.4L168.3 285.6L167.6 287.2L171.8 287.6L171.5 289.0L171.4 290.4L170.9 291.9L166.2 294.1L165.5 295.8L164.6 296.8L162.5 296.8L162.6 295.8L162.9 294.7L159.8 294.8L158.9 292.3L158.3 293.0L158.6 295.0L159.4 297.0L160.3 300.0L159.6 302.0L158.8 302.8L159.3 303.7L161.0 304.4L161.7 305.6L159.7 306.6L157.2 310.2L154.7 310.2L153.2 312.5L151.5 312.5L150.2 311.0L148.1 309.8L147.4 312.0L147.2 313.6L148.5 317.9L150.7 321.2L152.9 322.6L151.4 323.6L150.2 325.7L148.9 332.3L148.1 335.0L147.3 339.6L147.8 343.5L148.2 345.4L149.3 348.0L146.4 347.7L143.4 346.2L143.9 349.3L142.0 353.1L142.3 356.3L142.7 358.5L142.1 362.0L143.0 363.1L143.5 365.2L142.7 366.8L143.1 368.2L143.1 372.9L143.8 380.3L143.5 381.9L145.2 388.4L144.8 390.7L144.6 393.6L147.0 396.3L149.1 396.3L151.2 396.3L152.0 397.0L152.9 398.9L153.5 401.2L155.3 401.1L158.1 399.1L159.9 398.7L161.1 402.4L164.4 407.1L166.3 409.3L169.6 410.4L173.0 414.3L172.5 418.9L173.9 420.5L178.0 422.3L179.4 424.8L180.1 427.0L181.2 428.6L182.4 434.0L182.0 437.2L180.3 438.4L176.5 441.9L174.8 444.5L173.4 446.1L169.6 449.6L168.2 450.3L166.9 452.0L165.6 452.8L164.4 452.4L160.1 455.7L160.4 457.1L163.7 457.7L165.5 456.9L166.8 455.3L168.2 454.9L169.4 455.3L170.9 454.0L171.9 453.4L173.0 454.0L174.3 457.2L171.7 458.8L169.9 458.9L169.0 464.0L167.9 466.2L167.1 467.2L163.0 469.4L160.3 472.2L157.2 474.4L155.7 473.9L153.7 476.2L149.1 478.9L146.7 482.5L141.3 485.7L138.7 488.3L131.3 488.5L124.3 487.9L122.0 489.2L124.3 489.5L125.9 490.8L127.8 490.2L132.3 490.9L134.5 491.5L137.5 495.8L135.3 497.4L131.6 498.5L133.0 504.6L134.1 508.7L132.6 511.2L132.5 522.5L130.4 522.6L129.5 527.3L130.2 529.7L130.1 535.2L130.5 538.6L131.6 541.8L131.1 545.0L127.7 552.7L127.8 556.2L128.4 558.4L128.9 561.8L127.3 568.3L126.2 573.8L125.0 578.4L122.1 584.0L120.7 588.1L117.3 600.9L115.7 603.5L113.6 605.4L111.4 603.6L109.3 602.6L106.8 602.8L102.8 604.2L96.7 603.2L90.9 603.7L89.5 605.0L90.3 609.7L88.1 610.3L86.1 609.0L84.2 610.6L82.7 612.3L79.6 616.4L78.6 619.0L78.3 623.7L79.9 628.1L81.3 633.1L77.7 639.2L75.7 639.3L69.7 637.7L59.2 641.5L49.7 638.5L50.9 635.2L50.9 632.8L51.3 629.2L51.7 625.4L51.6 622.9L50.9 620.2L48.6 616.7L43.3 604.9L41.8 599.9L40.7 597.8L41.5 597.7L45.8 600.4L46.8 600.0L47.8 599.0L46.6 595.2L45.5 593.4L44.7 590.9L47.3 590.1L49.1 590.3L50.4 587.3L49.6 582.7L47.7 581.1L46.0 580.6L42.9 573.1L39.6 569.2L33.7 554.5L31.6 544.2L29.6 545.2L28.7 540.8L27.9 536.5L27.8 533.5L24.7 531.7L24.6 529.5L24.0 519.9L20.7 518.6L18.5 513.1L18.1 502.8L15.9 501.0L14.1 501.6L14.2 499.0L14.6 496.6L13.5 487.2L13.2 478.5L12.4 475.9L11.9 472.9L12.3 470.2L12.9 468.7L15.1 468.3L17.1 470.6ZM186.0 522.2L185.6 525.1L184.5 524.9L183.5 522.8L185.6 519.5L188.7 519.6L189.8 520.4L186.0 522.2ZM169.9 470.9L169.0 471.4L168.5 471.3L169.1 469.1L169.5 468.2L171.0 467.3L171.4 467.5L169.9 470.9ZM173.8 450.5L173.3 452.0L172.7 450.2L173.0 449.8L173.3 447.9L174.4 447.0L176.0 447.5L176.0 448.0L174.5 449.5L173.8 450.5Z"/></svg>
+          <a class="marker marker-r" href="./kiruna/" style="left:70.1%;top:9.6%" data-lat="67.8523" data-lon="20.2681" data-name="Kiruna"><span class="map-value">–</span><span class="map-name">Kiruna</span></a>
+          <a class="marker marker-l" href="./lulea/" style="left:84.0%;top:25.8%" data-lat="65.5879" data-lon="22.1906" data-name="Luleå"><span class="map-value">–</span><span class="map-name">Luleå</span></a>
+          <a class="marker marker-r" href="./ostersund/" style="left:29.8%;top:43.3%" data-lat="63.1453" data-lon="14.717" data-name="Östersund"><span class="map-value">–</span><span class="map-name">Östersund</span></a>
+          <a class="marker marker-l" href="./umea/" style="left:70.0%;top:38.4%" data-lat="63.8307" data-lon="20.2558" data-name="Umeå"><span class="map-value">–</span><span class="map-name">Umeå</span></a>
+          <a class="marker marker-l" href="./sundsvall-och-timra/" style="left:47.9%;top:48.5%" data-lat="62.4185" data-lon="17.2097" data-name="Sundsvall"><span class="map-value">–</span><span class="map-name">Sundsvall</span></a>
+          <a class="marker marker-l" href="./falun/" style="left:36.3%;top:61.4%" data-lat="60.6052" data-lon="15.6031" data-name="Falun"><span class="map-value">–</span><span class="map-name">Falun</span></a>
+          <a class="marker marker-l" href="./karlstad/" style="left:21.1%;top:70.0%" data-lat="59.4046" data-lon="13.5058" data-name="Karlstad"><span class="map-value">–</span><span class="map-name">Karlstad</span></a>
+          <a class="marker marker-r" href="./stockholm/" style="left:53.3%;top:70.6%" data-lat="59.3202" data-lon="17.9545" data-name="Stockholm"><span class="map-value">–</span><span class="map-name">Stockholm</span></a>
+          <a class="marker marker-r" href="./goteborg/" style="left:10.1%;top:82.5%" data-lat="57.657" data-lon="11.9946" data-name="Göteborg"><span class="map-value">–</span><span class="map-name">Göteborg</span></a>
+          <a class="marker marker-r" href="./vaxjo/" style="left:30.4%;top:88.0%" data-lat="56.8873" data-lon="14.7917" data-name="Växjö"><span class="map-value">–</span><span class="map-name">Växjö</span></a>
+          <a class="marker marker-r" href="./visby/" style="left:55.9%;top:82.7%" data-lat="57.6296" data-lon="18.3115" data-name="Visby"><span class="map-value">–</span><span class="map-name">Visby</span></a>
+          <a class="marker marker-r" href="./malmo/" style="left:17.5%;top:97.2%" data-lat="55.5968" data-lon="13.0123" data-name="Malmö"><span class="map-value">–</span><span class="map-name">Malmö</span></a>
         </div>
       </section>
-
-      <p class="source-line">Enligt <a href="https://www.stralsakerhetsmyndigheten.se" target="_blank" rel="noopener">Strålsäkerhetsmyndigheten</a> är det viktigt för de flesta att skydda sig i solen när UV-index är 3 eller högre.</p>
-
-      <div class="main-content">
-        <section class="card chart-card">
-          <div class="chart-head"><div><div class="section-title">UV-index idag</div><div id="chart-note" class="chart-note">Timme för timme</div></div></div>
-          <div id="chart-bars" class="chart-wrap" aria-label="UV-index idag som stapeldiagram"></div>
-          <div class="legend"><span class="legend-item"><span class="legend-dot" style="background:var(--uv-low)"></span>Låg</span><span class="legend-item"><span class="legend-dot" style="background:var(--uv-moderate)"></span>Måttlig</span><span class="legend-item"><span class="legend-dot" style="background:var(--uv-high)"></span>Hög</span><span class="legend-item"><span class="legend-dot" style="background:var(--uv-very-high)"></span>Mycket hög</span><span class="legend-item"><span class="legend-dot" style="background:var(--uv-extreme)"></span>Extrem</span></div>
-        </section>
-        <section class="card tips-card">
-          <div class="section-title">Rekommendationer idag</div>
-          <div id="tips-grid" class="tips-grid"></div>
-        </section>
-      </div>
+      <section class="card text-card">
+        <h2 class="section-title">UV-index utomlands</h2>
+        <p>Solen är ofta mycket starkare på resmålet än hemma. Sök på vilken ort som helst i världen, eller välj ett vanligt resmål.</p>
+        <ul class="places"><li><a href="./alanya/">Alanya</a></li><li><a href="./algarve/">Algarve</a></li><li><a href="./alicante/">Alicante</a></li><li><a href="./antalya/">Antalya</a></li><li><a href="./aten/">Aten</a></li><li><a href="./bali/">Bali</a></li><li><a href="./bangkok/">Bangkok</a></li><li><a href="./barcelona/">Barcelona</a></li><li><a href="./cypern/">Cypern</a></li><li><a href="./dubai/">Dubai</a></li><li><a href="./fuerteventura/">Fuerteventura</a></li><li><a href="./gran-canaria/">Gran Canaria</a></li><li><a href="./hurghada/">Hurghada</a></li><li><a href="./kapstaden/">Kapstaden</a></li><li><a href="./koh-samui/">Koh Samui</a></li><li><a href="./kos/">Kos</a></li><li><a href="./krabi/">Krabi</a></li><li><a href="./kreta/">Kreta</a></li><li><a href="./kopenhamn/">Köpenhamn</a></li><li><a href="./lanzarote/">Lanzarote</a></li><li><a href="./lissabon/">Lissabon</a></li><li><a href="./london/">London</a></li><li><a href="./madeira/">Madeira</a></li><li><a href="./malaga/">Málaga</a></li><li><a href="./maldiverna/">Maldiverna</a></li><li><a href="./mallorca/">Mallorca</a></li><li><a href="./malta/">Malta</a></li><li><a href="./miami/">Miami</a></li><li><a href="./new-york/">New York</a></li><li><a href="./nice/">Nice</a></li><li><a href="./oslo/">Oslo</a></li><li><a href="./paris/">Paris</a></li><li><a href="./phuket/">Phuket</a></li><li><a href="./rhodos/">Rhodos</a></li><li><a href="./rom/">Rom</a></li><li><a href="./santorini/">Santorini</a></li><li><a href="./split/">Split</a></li><li><a href="./sydney/">Sydney</a></li><li><a href="./teneriffa/">Teneriffa</a></li><li><a href="./zanzibar/">Zanzibar</a></li></ul>
+      </section>
+      <section class="card text-card">
+        <h2 class="section-title">Vad betyder UV-index?</h2>
+        <p>UV-index visar hur skadlig solens UV-strålning är för huden. Skalan börjar på 0 och är likadan i hela världen.</p>
+        <table class="levels"><thead><tr><th scope="col">UV-index</th><th scope="col">Nivå</th><th scope="col">Vad du bör göra</th></tr></thead><tbody>
+          <tr><td><span class="uv-chip" data-level="low">0–2</span></td><td>Låg</td><td>De flesta behöver inget skydd.</td></tr>
+          <tr><td><span class="uv-chip" data-level="moderate">3–5</span></td><td>Måttlig</td><td>Skydda dig med skugga, kläder och solskyddsmedel mitt på dagen.</td></tr>
+          <tr><td><span class="uv-chip" data-level="high">6–7</span></td><td>Hög</td><td>Skydda dig och korta tiden i solen mitt på dagen.</td></tr>
+          <tr><td><span class="uv-chip" data-level="very-high">8–10</span></td><td>Mycket hög</td><td>Undvik solen mitt på dagen. Täck huden och sök skugga.</td></tr>
+          <tr><td><span class="uv-chip" data-level="extreme">11+</span></td><td>Extrem</td><td>Stanna inne eller i skugga mitt på dagen.</td></tr>
+        </tbody></table>
+        <h3>När är UV-strålningen starkast i Sverige?</h3>
+        <p>Mitt på dagen under sommaren ligger UV-index i Sverige vanligtvis på 4–7. Från november till februari är det under 2, enligt <a href="https://www.smhi.se/kunskapsbanken/meteorologi/uv-stralning/uv-index" rel="noopener">SMHI</a>.</p>
+        <h3>Kan man bränna sig när det är molnigt?</h3>
+        <p>Ja. Moln släpper igenom ungefär hälften av solstrålarna, och vatten, sand och snö reflekterar ljuset. <a href="https://www.1177.se/liv--halsa/sol-och-varme/sa-skyddar-du-dig-mot-solen/" rel="noopener">1177 har råd om hur du skyddar dig</a>, även för barn.</p>
+      </section>
     </main>
-
-    <footer class="footer">© 2026 uv.nu · Data från <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></footer>
+    <footer class="footer">© 2026 uv.nu · <a href="./om/">Om uv.nu och integritet</a> · <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.sv" rel="noopener">CC BY 4.0</a>)</footer>
   </div>
-
-  <div id="search-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="search-title">
-    <div class="sheet">
-      <div class="sheet-head"><div><div id="search-title" class="sheet-title">Välj plats</div><div class="sheet-sub">Sverige först, med stöd för stadsdelar, alias och utvalda platser utomlands.</div></div><button id="search-close" class="icon-btn" type="button" aria-label="Stäng">×</button></div>
-      <div class="sheet-body"><div class="search-input-row"><input id="search-input" class="search-input" type="search" placeholder="Sök ort, kommun, stadsdel eller stad…" autocomplete="off"><button id="gps-btn" class="ghost-btn" type="button">Min position</button></div><div id="search-results" class="search-results"><div class="hint">Börja skriva för att söka. Exempel: Stockholm, Aspudden, Åre, Köpenhamn.</div></div></div>
+  <dialog id="search-overlay" class="sheet" aria-labelledby="search-title">
+    <div class="sheet-head"><h2 id="search-title" class="sheet-title">Välj plats</h2><button id="search-close" class="icon-btn" type="button" aria-label="Stäng">×</button></div>
+    <div class="sheet-body">
+      <form id="search-form" class="search-input-row"><input id="search-input" class="search-input" type="search" aria-label="Sök ort" placeholder="Sök ort, stadsdel eller resmål" autocomplete="off" enterkeyhint="search"><button id="gps-btn" class="ghost-btn" type="button">Min position</button></form>
+      <div id="search-results" class="search-results" aria-live="polite"></div>
     </div>
-  </div>
-  <script>window.UVNU_ASSET_BASE = './';</script>
-  <script src="sweden-search.js"></script>
-  <script src="app.js"></script>
+  </dialog>
+  <script>window.UVNU_PAGE = {"base":"./","home":true,"title":"UV-index idag i Sverige och världen – uv.nu","place":{"name":"Stockholm","lat":59.3293,"lon":18.0686}};</script>
+  <script src="./sweden-search.js" defer></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>

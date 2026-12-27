@@ -1,265 +1,379 @@
-const UV_LEVELS = [
-  { max: 2, label: 'Låg', color: 'var(--uv-low)', hex: '#61a83b', status: 'Låg risk just nu' },
-  { max: 5, label: 'Måttlig', color: 'var(--uv-moderate)', hex: '#d9a406', status: 'Skydd kan behövas' },
-  { max: 7, label: 'Hög', color: 'var(--uv-high)', hex: '#ea7b12', status: 'Skydda dig nu' },
-  { max: 10, label: 'Mycket hög', color: 'var(--uv-very-high)', hex: '#d64534', status: 'Starkt skydd behövs' },
-  { max: Infinity, label: 'Extrem', color: 'var(--uv-extreme)', hex: '#9050c8', status: 'Undvik stark sol' },
-];
-
-const ASSET_BASE = window.UVNU_ASSET_BASE || '/';
-const DEFAULT_PLACE = { name: 'Stockholm', lat: 59.3293, lon: 18.0686, route_slug: 'stockholm', county: 'Stockholms län' };
-const state = {
-  location: window.UVNU_INITIAL_PLACE || DEFAULT_PLACE,
-  uvData: null,
-  cityPages: new Set(),
-  search: { aliasEntries: [], placesById: new Map() },
+const TEXT = {
+  sv: {
+    locale: 'sv-SE', uv: 'UV-index', title: 'UV-index idag i Sverige och världen – uv.nu', locate: 'Min position', switchTo: 'Switch to English', switchLang: 'en',
+    search: 'Sök plats', searchLabel: 'Plats. Skriv för att byta.', none: 'Ingen plats hittades.', searching: 'Söker…',
+    low: 'Låg UV.', moderate: 'Måttlig UV.', high: 'Hög UV.', 'very-high': 'Mycket hög UV.', extreme: 'Extrem UV.',
+    polar: 'Solen går inte upp idag. Inget solskydd behövs.', before: 'Solen har inte gått upp än.', after: 'Solen har gått ner.',
+    noNeed: 'Inget solskydd behövs idag.', noMore: 'Inget mer solskydd behövs idag.', protect: (a, b) => `Skydda dig kl. ${a}–${b}.`,
+    now: 'Lokal tid nu', chosen: 'Vald tid', reset: 'Visa nu', peak: 'Högst idag', peakAt: (uv, a, b) => `${uv} kl. ${a}–${b}`,
+    limit: '3, skydda dig', day: 'UV-index under dagen', hour: 'Välj timme', hourValue: (h, uv) => `Kl. ${h}, UV-index ${uv}`,
+    week: 'Högsta UV-index de kommande sju dagarna', today: 'Idag', credit: 'Väderdata från Open-Meteo.com',
+    description: 'Se UV-index just nu där du är. Sök på en ort i Sverige eller resten av världen och se när du behöver skydda dig i solen, idag och de kommande sju dagarna.',
+    loading: 'Hämtar prognos…', failed: 'Prognosen kunde inte hämtas.', retry: 'Försök igen', searchFailed: 'Sökningen svarar inte just nu. Försök igen om en stund.',
+    locating: 'Hämtar din position…', denied: 'Tillåt platsåtkomst i webbläsaren, eller sök på en ort.', noPosition: 'Din position gick inte att hämta. Sök på en ort i stället.',
+    script: 'Slå på JavaScript för att se prognosen.',
+    install: 'Lägg till uv.nu på hemskärmen', installIos: ['Lägg till på hemskärmen via', 'Dela'], dismiss: 'Dölj tipset',
+  },
+  en: {
+    locale: 'en-GB', uv: 'UV index', title: 'UV index today in Sweden and worldwide – uv.nu', locate: 'My location', switchTo: 'Byt till svenska', switchLang: 'sv',
+    search: 'Search place', searchLabel: 'Place. Type to change.', none: 'No place found.', searching: 'Searching…',
+    low: 'Low UV.', moderate: 'Moderate UV.', high: 'High UV.', 'very-high': 'Very high UV.', extreme: 'Extreme UV.',
+    polar: 'The sun doesn’t rise today. No sun protection needed.', before: 'The sun isn’t up yet.', after: 'The sun has set.',
+    noNeed: 'No sun protection needed today.', noMore: 'No more sun protection needed today.', protect: (a, b) => `Protect yourself ${a}–${b}.`,
+    now: 'Local time now', chosen: 'Selected time', reset: 'Show now', peak: 'Highest today', peakAt: (uv, a, b) => `${uv} at ${a}–${b}`,
+    limit: '3, protect yourself', day: 'UV index through the day', hour: 'Choose hour', hourValue: (h, uv) => `${h}:00, UV index ${uv}`,
+    week: 'Highest UV index for the next seven days', today: 'Today', credit: 'Weather data by Open-Meteo.com',
+    description: 'See the UV index right now where you are. Search for a place in Sweden or anywhere in the world and see when you need sun protection, today and over the next seven days.',
+    loading: 'Loading forecast…', failed: 'The forecast could not be loaded.', retry: 'Try again', searchFailed: 'Search isn’t responding right now. Try again in a moment.',
+    locating: 'Finding your location…', denied: 'Allow location access in your browser, or search for a place.', noPosition: 'Your location could not be found. Search for a place instead.',
+    script: 'Turn on JavaScript to see the forecast.',
+    install: 'Add uv.nu to your home screen', installIos: ['Add to Home Screen via', 'Share'], dismiss: 'Hide this tip',
+  },
 };
 
 const $ = (id) => document.getElementById(id);
-const asset = (path) => ASSET_BASE.replace(/\/$/, '') + '/' + path.replace(/^\//, '');
+/* A place is [Swedish name, Swedish region, latitude, longitude, English name or 0, country code or 0]. */
+const STOCKHOLM = ['Stockholm', 'Stockholms län', 59.33, 18.07, 0, 0];
+const FIRST = 0, LAST = 23;
+const pad = (n) => String(n).padStart(2, '0');
+const uvText = (uv) => uv === 0 ? '0' : uv.toLocaleString(t().locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const LEVELS = [[3, 'low'], [6, 'moderate'], [8, 'high'], [11, 'very-high'], [Infinity, 'extreme']];
+/* The button shows the flag of the language it switches to. */
+const FLAGS = {
+  en: '<svg viewBox="0 0 60 42" preserveAspectRatio="none" aria-hidden="true"><path fill="#012169" d="M0 0h60v42H0z"/><path stroke="#fff" stroke-width="8.4" d="m0 0 60 42M60 0 0 42"/><path stroke="#c8102e" stroke-width="3.4" d="m0 0 60 42M60 0 0 42"/><path stroke="#fff" stroke-width="14" d="M30 0v42M0 21h60"/><path stroke="#c8102e" stroke-width="8.4" d="M30 0v42M0 21h60"/></svg>',
+  sv: '<svg viewBox="0 0 16 10" preserveAspectRatio="none" aria-hidden="true"><path fill="#006aa7" d="M0 0h16v10H0z"/><path fill="#fecc02" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg>',
+};
+const t = () => TEXT[state.lang];
+const nameOf = (p) => state.lang === 'en' && p[4] || p[0];
+const countries = new Intl.DisplayNames('en', { type: 'region' });
+const detailOf = (p) => state.lang === 'sv' ? p[1] : p[5] ? countries.of(p[5]) : p[1].replace(/s? län$/, ' County');
+const COLOURS = { night: '#0b0f1f', winter: '#f3f5f6', low: '#fff', moderate: '#ffd640', high: '#ff9a3c', 'very-high': '#ff6250', extreme: '#b795ff' };
+const state = { place: STOCKHOLM, lang: document.documentElement.lang, shown: null, day: null, loadedAt: 0 };
 
-function getLevel(uv) { return UV_LEVELS.find(level => uv <= level.max) || UV_LEVELS[UV_LEVELS.length - 1]; }
-function formatNumber(value, digits = 1) { return Number(value).toLocaleString('sv-SE', { minimumFractionDigits: digits, maximumFractionDigits: digits }); }
-function formatTime(date = new Date()) { return new Intl.DateTimeFormat('sv-SE', { hour: '2-digit', minute: '2-digit' }).format(date); }
-function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
-function parseJsonPayload(payload) { if (Array.isArray(payload)) return payload; if (payload && Array.isArray(payload.places)) return payload.places; if (payload && Array.isArray(payload.aliases)) return payload.aliases; return []; }
-
-async function loadJson(path) { const response = await fetch(asset(path), { cache: 'force-cache' }); if (!response.ok) throw new Error(`Could not load ${path}`); return response.json(); }
-
-async function loadSearchData() {
-  const [canonical, localAreas, backlog, abroad, aliases, cityPages] = await Promise.all([
-    loadJson('sweden-places.json'),
-    loadJson('sweden-local-areas-seed.json'),
-    loadJson('sweden-local-areas-backlog.json'),
-    loadJson('places-abroad-seed.json'),
-    loadJson('place-aliases.json'),
-    loadJson('city-pages.json'),
-    window.SwedenSearch.loadPlaces([
-      asset('sweden-places.json'), asset('sweden-local-areas-seed.json'), asset('sweden-local-areas-backlog.json'), asset('places-abroad-seed.json')
-    ])
-  ]);
-
-  const allPlaces = [
-    ...parseJsonPayload(canonical), ...parseJsonPayload(localAreas), ...parseJsonPayload(backlog), ...parseJsonPayload(abroad)
-  ];
-  const map = new Map();
-  allPlaces.forEach(place => { if (place.id) map.set(place.id, place); if (place.canonical_id) map.set(place.canonical_id, place); });
-  state.search.placesById = map;
-  state.search.aliasEntries = parseJsonPayload(aliases);
-  state.cityPages = new Set((cityPages || []).map(page => page.slug));
+const RAD = Math.PI / 180;
+/* Sine of the sun's height. Below zero the sun is down. */
+function sunHeight([, , lat, lon], date, hour, offset) {
+  const dayOfYear = (date - Date.UTC(date.getUTCFullYear(), 0, 0)) / 864e5;
+  const declination = -23.44 * Math.cos(2 * Math.PI * (dayOfYear + 10) / 365) * RAD;
+  const angle = (hour - 12 + (lon - offset * 15) / 15) * 15 * RAD;
+  return Math.sin(lat * RAD) * Math.sin(declination) + Math.cos(lat * RAD) * Math.cos(declination) * Math.cos(angle);
 }
 
-function mergedSearch(query) {
-  const q = String(query || '').trim();
-  if (q.length < 2) return [];
-  const results = [];
-  const seen = new Set();
-  const push = (place, score = 0) => {
-    if (!place) return;
-    const key = place.canonical_id || place.id || `${place.name}-${place.label}`;
-    if (seen.has(key)) return;
-    seen.add(key);
-    results.push({ place, score });
-  };
-
-  if (window.SwedenSearch?.isLoaded()) {
-    window.SwedenSearch.search(q, { limit: 10, minChars: 2 }).forEach((place, index) => push(place, 1000 - index));
-  }
-
-  const qFold = q.toLowerCase().replace(/å/g, 'a').replace(/ä/g, 'a').replace(/ö/g, 'o');
-  state.search.aliasEntries
-    .filter(alias => String(alias.term || '').toLowerCase().replace(/å/g, 'a').replace(/ä/g, 'a').replace(/ö/g, 'o').startsWith(qFold))
-    .slice(0, 10)
-    .forEach((alias, index) => {
-      const place = state.search.placesById.get(alias.canonical_id) || {
-        id: alias.canonical_id, canonical_id: alias.canonical_id, name: alias.label?.split(' · ')[0] || alias.term,
-        label: alias.label, type: alias.type, route_slug: alias.route_slug
-      };
-      push(place, 850 - index);
-    });
-
-  return results.sort((a, b) => b.score - a.score).slice(0, 12).map(result => result.place);
+/* Open-Meteo's hourly value is the mean of the hour before its timestamp, so 13:00 covers 12–13. */
+async function fetchForecast([, , latitude, longitude]) {
+  const query = new URLSearchParams({ latitude, longitude, hourly: 'uv_index', timezone: 'auto', forecast_days: 8 });
+  const response = await fetch(`https://api.open-meteo.com/v1/forecast?${query}`);
+  if (!response.ok) throw new Error(`Open-Meteo answered ${response.status}`);
+  const { utc_offset_seconds: offset, hourly } = await response.json();
+  const values = hourly.uv_index.slice(1).map((v) => Math.max(0, Math.round((v ?? 0) * 10) / 10));
+  const first = Date.parse(hourly.time[0].slice(0, 10));
+  return { offset: offset / 3600, days: Array.from({ length: 7 }, (_, i) => ({ date: new Date(first + i * 864e5), uv: values.slice(i * 24, i * 24 + 24) })) };
 }
 
-async function geocodeName(name, countryCode = '') {
-  const url = new URL('https://geocoding-api.open-meteo.com/v1/search');
-  url.searchParams.set('name', name); url.searchParams.set('count', '1'); url.searchParams.set('language', 'sv'); url.searchParams.set('format', 'json');
-  if (countryCode) url.searchParams.set('countryCode', countryCode);
-  const response = await fetch(url.toString());
-  const data = await response.json();
-  return data.results?.[0] || null;
+const clock = () => Date.now();
+
+/* Adds what depends on the time right now, on the clock of the place itself. */
+function dayNow(place, { offset, days }) {
+  const local = new Date(clock() + offset * 36e5);
+  const hour = local.getUTCHours();
+  const sun = Array.from({ length: 24 }, (_, h) => sunHeight(place, days[0].date, h + .5, offset));
+  return { days, sun, uv: days[0].uv, hour, time: pad(hour) + ':' + pad(local.getUTCMinutes()), over: local.toISOString().slice(0, 10) !== days[0].date.toISOString().slice(0, 10) };
 }
 
-async function resolveCoordinates(place) {
-  if (typeof place.lat === 'number' && typeof place.lon === 'number') return { lat: place.lat, lon: place.lon, name: place.name || place.label };
-  if (place.parent_place_id) {
-    const parent = state.search.placesById.get(place.parent_place_id);
-    if (parent && typeof parent.lat === 'number' && typeof parent.lon === 'number') return { lat: parent.lat, lon: parent.lon, name: place.name || parent.name };
-  }
-  const match = await geocodeName(place.name, place.country || '');
-  return match ? { lat: match.latitude, lon: match.longitude, name: place.name || match.name } : null;
+const levelOf = (uv) => LEVELS.find(([below]) => uv < below);
+/* Below 1 the sun is either down (night) or too low to matter (winter light). */
+const lookOf = (uv, sun) => sun <= 0 && uv < 1 ? 'night' : uv < 1 ? 'winter' : levelOf(uv)[1];
+
+function advice(uv, hour) {
+  const { day } = state;
+  const risky = day.uv.flatMap((v, h) => (v >= 3 ? [h] : []));
+  let now = t()[levelOf(uv)[1]];
+  if (day.sun.every((s) => s <= 0)) return t().polar;
+  if (day.sun[hour] <= 0 && uv < 1) now = hour < 12 ? t().before : t().after;
+  if (!risky.length) return `${now} ${t().noNeed}`;
+  const end = risky.at(-1) + 1;
+  return `${now} ${hour >= end ? t().noMore : t().protect(pad(risky[0]), pad(end))}`;
 }
 
-function formatProtectionWindow(hourly) {
-  const risky = hourly.filter(item => item.uv >= 3);
-  if (!risky.length) return 'Skydd behövs normalt inte';
-  return `Skydd rekommenderas kl. ${String(risky[0].hour).padStart(2, '0')}–${String(risky[risky.length - 1].hour).padStart(2, '0')}`;
+function setLanguage(lang) {
+  state.lang = document.documentElement.lang = lang;
+  document.title = t().title;
+  for (const [id, key] of [['t-uv', 'uv'], ['t-locate', 'locate'], ['t-peak', 'peak'], ['t-credit', 'credit'], ['reset', 'reset']]) $(id).textContent = t()[key];
+  for (const [id, key] of [['q', 'searchLabel'], ['day', 'day'], ['hour', 'hour'], ['week', 'week'], ['lang', 'switchTo']]) $(id).setAttribute('aria-label', t()[key]);
+  $('q').placeholder = t().search;
+  $('lang').title = t().switchTo;
+  $('lang').lang = t().switchLang;
+  $('lang').hreflang = t().switchLang;
+  $('lang').href = new URL(lang === 'sv' ? 'en/' : './', import.meta.url);
+  $('lang').innerHTML = FLAGS[t().switchLang];
+  $('notice').hidden = true;
+  drawTip();
 }
 
-function makeHeroCopy(current, peak, protectionText) {
-  if (peak.uv < 3) return `UV-index väntas hålla sig under 3 idag. ${current.cloud > 0 ? `Molnigheten är ungefär ${Math.round(current.cloud)}% just nu.` : 'Klart läge just nu.'}`;
-  if (current.uv < 3) return `${protectionText}. Som mest väntas UV nå ${formatNumber(peak.uv)} runt kl ${String(peak.hour).padStart(2, '0')}:00.`;
-  return `${protectionText}. Som mest väntas UV nå ${formatNumber(peak.uv)} runt kl ${String(peak.hour).padStart(2, '0')}:00.`;
-}
-
-function createTips(currentUv, peakUv, protectionText) {
-  if (peakUv < 3) {
-    return [
-      { icon: '○', title: 'Låg risk idag', copy: 'UV väntas hålla sig under gränsen där de flesta behöver solskydd.' },
-      { icon: '☼', title: 'Längre tid ute', copy: 'Vid lång tid utomhus kan solglasögon och vanlig försiktighet ändå vara skönt.' },
-      { icon: '↻', title: 'Kolla igen senare', copy: 'Vädret och molnigheten kan ändras under dagen, särskilt på sommaren.' },
-    ];
-  }
-  if (currentUv < 3) {
-    return [
-      { icon: '☀', title: 'Skydd senare idag', copy: `${protectionText}. Planera solskydd om du ska vara ute då.` },
-      { icon: '⌐', title: 'Solglasögon', copy: 'Bra när solen står högt, särskilt mitt på dagen.' },
-      { icon: '⌂', title: 'Sök skugga', copy: 'Skugga mitt på dagen minskar exponeringen när UV-index passerar 3.' },
-    ];
-  }
-  return [
-    { icon: '☀', title: 'Skydda dig nu', copy: 'Använd solskydd och undvik onödig exponering när solen är som starkast.' },
-    { icon: '⌐', title: 'Solglasögon', copy: 'Skydda ögonen när UV-index är 3 eller högre.' },
-    { icon: '⌂', title: 'Sök skugga', copy: 'Ta pauser i skugga, särskilt runt dagens topp.' },
-  ];
-}
-
-function levelColor(uv) { return getLevel(uv).hex; }
-function setHeroColor(color) { $('uv-number').style.color = color; $('hero-status').style.color = color; }
-
-function renderChart(hourly) {
-  const wrap = $('chart-bars'); wrap.innerHTML = '';
-  if (!hourly?.length) { wrap.innerHTML = '<div class="hint" style="width:100%">Ingen data ännu.</div>'; return; }
-  const nowHour = new Date().getHours();
-  const max = Math.max(1, ...hourly.map(h => h.uv));
-  hourly.forEach(item => {
-    const col = document.createElement('div'); col.className = 'bar-col'; if (item.hour === nowHour) col.classList.add('current');
-    const bar = document.createElement('div'); bar.className = 'bar';
-    const heightPct = Math.max(4, (item.uv / max) * 82); bar.style.height = `${heightPct}%`; bar.style.background = levelColor(item.uv); col.style.setProperty('--bar-height', `${heightPct}%`);
-    const value = document.createElement('div'); value.className = 'bar-value'; value.textContent = item.uv > 0 ? formatNumber(item.uv) : '0';
-    const hour = document.createElement('div'); hour.className = 'bar-hour'; hour.textContent = String(item.hour).padStart(2, '0');
-    col.appendChild(value); col.appendChild(bar); col.appendChild(hour); wrap.appendChild(col);
-  });
-}
-
-function renderTips(currentUv, peakUv, protectionText) {
-  $('tips-grid').innerHTML = createTips(currentUv, peakUv, protectionText).map(tip => `
-    <div class="tip-item"><div class="tip-icon" aria-hidden="true">${escapeHtml(tip.icon)}</div><div><div class="tip-title">${escapeHtml(tip.title)}</div><div class="tip-copy">${escapeHtml(tip.copy)}</div></div></div>
-  `).join('');
-}
-
-function updateUI() {
-  const data = state.uvData;
-  $('location-label').textContent = state.location.name;
-  $('updated-at').textContent = formatTime();
-  if ($('city-name-inline')) $('city-name-inline').textContent = state.location.name;
-
-  if (!data || !data.hourly?.length) {
-    $('uv-number').textContent = '–'; $('hero-status').textContent = 'Kunde inte hämta data'; $('hero-copy').textContent = 'Kontrollera anslutningen och försök igen om en stund.';
-    $('protect-value').textContent = '–'; $('peak-value').textContent = '–'; $('cloud-value').textContent = '–'; $('chart-note').textContent = 'Ingen data';
-    setHeroColor('#181716'); renderChart([]); renderTips(0, 0, ''); return;
-  }
-  const nowHour = new Date().getHours();
-  const current = data.hourly.reduce((best, item) => Math.abs(item.hour - nowHour) < Math.abs(best.hour - nowHour) ? item : best, data.hourly[0]);
-  const peak = data.hourly.reduce((best, item) => item.uv > best.uv ? item : best, data.hourly[0]);
-  const level = getLevel(current.uv);
-  const protectionText = formatProtectionWindow(data.hourly);
-  const markerPct = Math.max(0, Math.min(100, (Math.min(current.uv, 11) / 11) * 100));
-
-  $('uv-number').textContent = formatNumber(current.uv);
-  $('hero-status').textContent = level.status;
-  $('hero-copy').textContent = makeHeroCopy(current, peak, protectionText);
-  $('protect-value').textContent = protectionText;
-  $('peak-value').textContent = `${formatNumber(peak.uv)} runt kl ${String(peak.hour).padStart(2, '0')}:00`;
-  $('cloud-value').textContent = `${Math.round(current.cloud)}%`;
-  $('chart-note').textContent = `Visar dagens utveckling för ${state.location.name}`;
-  $('scale-marker').style.left = `${markerPct}%`;
-  setHeroColor(level.hex); renderChart(data.hourly); renderTips(current.uv, peak.uv, protectionText);
-}
-
-async function loadUvData() {
-  const { lat, lon } = state.location;
-  $('hero-status').textContent = 'Hämtar data…'; $('hero-copy').textContent = 'Vi laddar dagens UV-prognos för vald plats.';
-  try {
-    const url = new URL('https://api.open-meteo.com/v1/forecast');
-    url.searchParams.set('latitude', lat); url.searchParams.set('longitude', lon); url.searchParams.set('hourly', 'uv_index,cloud_cover'); url.searchParams.set('timezone', 'auto'); url.searchParams.set('forecast_days', '1');
-    const response = await fetch(url.toString()); const json = await response.json();
-    const now = new Date(); const pad = n => String(n).padStart(2, '0'); const today = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
-    const hourly = (json.hourly?.time || []).map((time, index) => ({ time, hour: Number(time.split('T')[1]?.slice(0,2)), uv: Math.max(0, Math.round((json.hourly.uv_index?.[index] || 0) * 10) / 10), cloud: Number(json.hourly.cloud_cover?.[index] || 0) })).filter(item => item.time.startsWith(today) && item.hour >= 6 && item.hour <= 21);
-    state.uvData = { hourly };
-  } catch (error) { console.error('UV data error', error); state.uvData = null; }
-  updateUI();
-}
-
-function openOverlay(id) { $(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
-function closeOverlay(id) { $(id).classList.remove('open'); if (![...document.querySelectorAll('.overlay.open')].length) document.body.style.overflow = ''; }
-
-function renderSearchResults(query) {
-  const container = $('search-results'); const q = String(query || '').trim();
-  if (q.length < 2) { container.innerHTML = '<div class="hint">Skriv minst två bokstäver. Sverige-resultat kommer först, följt av lokala områden, alias och utvalda utlandsplatser.</div>'; return; }
-  const results = mergedSearch(q);
-  if (!results.length) { container.innerHTML = '<div class="hint">Inga träffar i platsindexet. Prova en större stad eller annan stavning.</div>'; return; }
-  container.innerHTML = results.map(place => {
-    const id = place.id || place.canonical_id || '';
-    const meta = [place.type, place.parent_name || place.county || place.region, place.country_name_sv].filter(Boolean).join(' · ');
-    const pageHint = place.route_slug && state.cityPages.has(place.route_slug) ? 'Öppnar lokal UV-sida' : 'Visar UV direkt';
-    return `<button class="result-btn" type="button" data-id="${escapeHtml(id)}"><div><div class="result-name">${escapeHtml(place.name || place.label || 'Okänd plats')}</div><div class="result-sub">${escapeHtml(place.label || '')}</div>${meta ? `<div class="result-meta">${escapeHtml(meta)} · ${pageHint}</div>` : ''}</div><div class="result-arrow">›</div></button>`;
+function render() {
+  const { place } = state;
+  $('place').textContent = nameOf(place);
+  if (!state.forecast) return;
+  const day = state.day = dayNow(place, state.forecast);
+  const hour = state.shown ?? day.hour;
+  const uv = day.uv[hour];
+  const look = lookOf(uv, day.sun[hour]);
+  document.body.dataset.level = document.documentElement.dataset.level = look;
+  document.querySelector('meta[name="theme-color"]').content = COLOURS[look];
+  $('number').textContent = uvText(uv);
+  $('advice').textContent = advice(uv, hour);
+  $('when').textContent = state.shown === null ? t().now : t().chosen;
+  $('clock').textContent = state.shown === null ? day.time : `${pad(hour)}–${pad(hour + 1)}`;
+  $('reset').hidden = state.shown === null;
+  const max = Math.max(...day.uv), top = day.uv.indexOf(max);
+  $('peak').textContent = max === 0 ? '0' : t().peakAt(uvText(max), pad(top), pad(top + 1));
+  $('hour').value = hour;
+  $('hour').setAttribute('aria-valuetext', t().hourValue(pad(hour), uvText(uv)));
+  const short = new Intl.DateTimeFormat(t().locale, { weekday: 'short', timeZone: 'UTC' });
+  $('week').innerHTML = day.days.map(({ date, uv: hours }, i) => {
+    const peak = Math.max(...hours);
+    return `<li><i style="--level:${COLOURS[levelOf(peak)[1]]}"></i><span>${i ? short.format(date).replace('.', '') : t().today}</span><b>${uvText(peak)}</b></li>`;
   }).join('');
-  container.querySelectorAll('.result-btn').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const place = state.search.placesById.get(btn.dataset.id) || mergedSearch(q).find(p => (p.id || p.canonical_id) === btn.dataset.id);
-      if (!place) return;
-      if (place.route_slug && state.cityPages.has(place.route_slug)) { window.location.href = `${ASSET_BASE}${place.route_slug}/`; return; }
-      btn.disabled = true; btn.querySelector('.result-arrow').textContent = '…';
-      const resolved = await resolveCoordinates(place);
-      if (!resolved) { btn.disabled = false; btn.querySelector('.result-arrow').textContent = '›'; alert('Kunde inte hitta koordinater för platsen just nu.'); return; }
-      state.location = { name: place.name || resolved.name, lat: resolved.lat, lon: resolved.lon, route_slug: place.route_slug || '' };
-      closeOverlay('search-overlay'); await loadUvData();
-    });
+  drawChart(hour);
+}
+
+function drawChart(selected) {
+  const w = $('day').clientWidth, h = $('day').clientHeight, floor = h - 28, top = 14;
+  const max = Math.max(4, ...state.day.uv);
+  const x = (hour) => (hour - FIRST + .5) / (LAST - FIRST + 1) * w;
+  const y = (uv) => floor - uv / max * (floor - top);
+  const points = [];
+  for (let i = FIRST; i <= LAST; i++) points.push([x(i), y(state.day.uv[i])]);
+  let path = `M${points[0]}`;
+  /* Monotone curve: smooth, and never above or below the real values. */
+  const gap = points[1][0] - points[0][0];
+  const rise = points.slice(1).map((p, i) => (p[1] - points[i][1]) / gap);
+  const slope = points.map((_, i) => {
+    const a = rise[i - 1] ?? 0, b = rise[i] ?? 0;
+    return a * b <= 0 ? 0 : 2 * a * b / (a + b);
   });
+  for (let i = 1; i < points.length; i++) {
+    const [x0, y0] = points[i - 1], [x1, y1] = points[i];
+    path += `C${x0 + gap / 3},${y0 + slope[i - 1] * gap / 3} ${x1 - gap / 3},${y1 - slope[i] * gap / 3} ${x1},${y1}`;
+  }
+  const step = w < 500 ? 6 : 3;
+  let labels = '';
+  for (let i = step; i <= 21; i += step) labels += `<text x="${x(i - .5)}" y="${h - 4}" text-anchor="middle">${pad(i)}</text>`;
+  const hour = Math.min(LAST, Math.max(FIRST, selected));
+  $('chart').innerHTML = `<line class="base" x1="0" x2="${w}" y1="${floor}" y2="${floor}"/>
+    <line class="limit" x1="0" x2="${w}" y1="${y(3)}" y2="${y(3)}"/><text x="0" y="${y(3) - 7}">${w < 500 ? '3' : t().limit}</text>
+    <path class="area" d="${path}L${points.at(-1)[0]},${floor}L${points[0][0]},${floor}Z"/><path class="curve" d="${path}"/>${labels}
+    <line class="stem" x1="${x(hour)}" x2="${x(hour)}" y1="${y(state.day.uv[hour])}" y2="${floor}"/>
+    <circle class="dot" cx="${x(hour)}" cy="${y(state.day.uv[hour])}" r="9"/>`;
 }
 
-async function setCurrentPosition() {
-  if (!navigator.geolocation) { alert('Din webbläsare stödjer inte geolocation.'); return; }
-  navigator.geolocation.getCurrentPosition(async pos => {
-    state.location = { name: 'Min position', lat: pos.coords.latitude, lon: pos.coords.longitude, route_slug: '' };
-    closeOverlay('search-overlay'); await loadUvData();
-  }, () => alert('Kunde inte hämta din position.'), { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+function showName() {
+  const name = nameOf(state.place);
+  $('q').value = name;
+  $('q').style.setProperty('--chars', Math.max(10, name.length));
 }
 
-function initInstallBanner() {
-  if (localStorage.getItem('uvnu-hide-install')) return;
-  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  if (standalone) return;
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-  if (isIOS) { $('install-copy').textContent = 'På iPhone: öppna Dela-menyn i Safari och välj ”Lägg till på hemskärmen”.'; $('install-banner').classList.add('show'); return; }
-  window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); $('install-copy').textContent = 'På Android: använd webbläsarens installera/lägg till på hemskärmen-funktion.'; $('install-banner').classList.add('show'); }, { once: true });
+async function show(place) {
+  state.place = place; state.shown = null; state.forecast = null;
+  showName(); $('q').blur(); $('results').hidden = $('notice').hidden = true;
+  render();
+  await load();
 }
 
-function bindEvents() {
-  $('location-btn').addEventListener('click', () => { $('search-input').value = ''; renderSearchResults(''); openOverlay('search-overlay'); setTimeout(() => $('search-input').focus(), 40); });
-  $('search-close').addEventListener('click', () => closeOverlay('search-overlay'));
-  $('gps-btn').addEventListener('click', setCurrentPosition);
-  $('install-close').addEventListener('click', () => { $('install-banner').classList.remove('show'); localStorage.setItem('uvnu-hide-install', '1'); });
-  $('search-input').addEventListener('input', event => renderSearchResults(event.target.value));
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeOverlay('search-overlay'); });
-  document.querySelectorAll('.overlay').forEach(overlay => overlay.addEventListener('click', event => { if (event.target === overlay) closeOverlay(overlay.id); }));
+let request = 0;
+async function load() {
+  const run = ++request;
+  document.body.setAttribute('aria-busy', !state.forecast);
+  if (!state.forecast) $('advice').textContent = t().loading;
+  try {
+    const forecast = await fetchForecast(state.place);
+    if (run !== request) return;
+    state.forecast = forecast; state.loadedAt = Date.now();
+    document.body.setAttribute('aria-busy', false);
+    render();
+  } catch (error) {
+    if (run !== request || state.forecast) return;
+    console.error(error);
+    showFailure();
+  }
 }
 
-async function init() {
-  bindEvents(); initInstallBanner(); updateUI();
-  try { await loadSearchData(); } catch (error) { console.error('Search data failed to load', error); }
-  await loadUvData(); setInterval(loadUvData, 30 * 60 * 1000);
-  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register(asset('sw.js')).catch(console.error));
+function showFailure() {
+  document.body.setAttribute('aria-busy', false);
+  const retry = Object.assign(document.createElement('button'), { type: 'button', className: 'link', textContent: t().retry });
+  retry.addEventListener('click', load);
+  $('advice').replaceChildren(t().failed + ' ', retry);
+  $('number').textContent = '–';
+  $('clock').textContent = $('peak').textContent = '–';
+  $('chart').replaceChildren(); $('week').replaceChildren();
+  state.day = null;
 }
-init();
+
+const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+let hits = [], active = 0, searchRun = 0, places = null;
+
+/* The place list is only downloaded when someone searches or shares their position. */
+function loadPlaces() {
+  places ??= fetch(new URL('places.json', import.meta.url)).then((r) => { if (!r.ok) throw new Error(`places.json: ${r.status}`); return r.json(); })
+    .catch((error) => { places = null; throw error; });
+  return places;
+}
+
+async function searchWorld(name) {
+  const query = new URLSearchParams({ name, count: 6, language: state.lang, format: 'json' });
+  const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${query}`);
+  if (!response.ok) throw new Error(`Place search answered ${response.status}`);
+  const { results = [] } = await response.json();
+  return results.map((r) => [r.name, [r.admin1, r.country].filter(Boolean).join(', '), round2(r.latitude), round2(r.longitude), 0, 0]);
+}
+
+const round2 = (n) => Math.round(n * 100) / 100;
+const samePlace = (a, b) => Math.abs(a[2] - b[2]) < .2 && Math.abs(a[3] - b[3]) < .3 && fold(nameOf(a)) === fold(nameOf(b));
+
+async function search() {
+  const run = ++searchRun;
+  const text = $('q').value.trim(), q = fold(text);
+  $('results').hidden = !q;
+  hits = []; active = 0;
+  if (!q) return;
+  let local = [];
+  try { local = await loadPlaces(); } catch (error) { console.error(error); }
+  if (run !== searchRun) return;
+  hits = local.filter((p) => [p[0], p[4]].some((n) => n && fold(n).startsWith(q))).slice(0, 5);
+  drawHits(hits.length ? '' : text.length > 1 ? t().searching : t().none);
+  if (text.length < 2) return;
+  await new Promise((done) => setTimeout(done, 300));
+  if (run !== searchRun) return;
+  try {
+    const world = await searchWorld(text);
+    if (run !== searchRun) return;
+    for (const place of world) if (hits.length < 6 && !hits.some((hit) => samePlace(hit, place))) hits.push(place);
+    drawHits(hits.length ? '' : t().none);
+  } catch (error) {
+    console.error(error);
+    if (run === searchRun && !hits.length) drawHits(t().searchFailed);
+  }
+}
+function drawHits(message = '') {
+  const rows = hits.map((p, i) => {
+    const b = document.createElement('button'), name = document.createElement('b'), detail = document.createElement('small');
+    b.type = 'button'; name.textContent = nameOf(p); detail.textContent = detailOf(p);
+    b.setAttribute('aria-selected', i === active);
+    b.append(name, detail); b.addEventListener('click', () => show(p));
+    return b;
+  });
+  if (message) rows.push(Object.assign(document.createElement('p'), { textContent: message }));
+  $('results').replaceChildren(...rows);
+}
+let searching = Promise.resolve();
+$('q').addEventListener('input', () => { searching = search(); });
+$('q').addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { e.preventDefault(); $('q').blur(); }
+  if (!hits.length || !['ArrowDown', 'ArrowUp'].includes(e.key)) return;
+  e.preventDefault();
+  active = (active + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length;
+  drawHits();
+});
+/* Enter picks the marked place, and waits for the answer if there is none yet. */
+document.querySelector('.search').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const run = searchRun;
+  if (!hits.length) await searching;
+  if (run === searchRun && $('q').value.trim() && hits[active]) show(hits[active]);
+});
+/* The place name is the search field: focus empties it, leaving it restores the name. */
+$('q').addEventListener('focus', () => { $('q').value = ''; hits = []; loadPlaces().catch(() => {}); });
+document.querySelector('.search').addEventListener('focusout', (e) => {
+  if (e.currentTarget.contains(e.relatedTarget)) return;
+  searchRun += 1; $('results').hidden = true; showName();
+});
+$('results').addEventListener('mousedown', (e) => e.preventDefault());
+function notice(message) { $('notice').textContent = message; $('notice').hidden = !message; }
+
+$('locate').addEventListener('click', () => {
+  if (!navigator.geolocation) { notice(t().noPosition); return; }
+  notice(t().locating);
+  navigator.geolocation.getCurrentPosition(async ({ coords }) => {
+    /* About one kilometre is enough for UV, so the exact position never leaves the browser. */
+    const here = [TEXT.sv.locate, '', round2(coords.latitude), round2(coords.longitude), TEXT.en.locate, 0];
+    const km = (p) => 111 * Math.hypot(p[2] - here[2], (p[3] - here[3]) * Math.cos(here[2] * RAD));
+    try {
+      const nearest = (await loadPlaces()).reduce((a, b) => (km(b) < km(a) ? b : a));
+      if (km(nearest) < 30) { here[0] = `Nära ${nearest[0]}`; here[4] = `Near ${nearest[4] || nearest[0]}`; }
+    } catch (error) { console.error(error); }
+    show(here);
+  }, (error) => notice(error.code === 1 ? t().denied : t().noPosition), { timeout: 10000, maximumAge: 300000 });
+});
+$('hour').addEventListener('input', (e) => { if (!state.day) return; state.shown = Number(e.target.value); render(); });
+$('reset').addEventListener('click', () => { state.shown = null; render(); });
+document.querySelector('.logo').addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', location.pathname); show(STOCKHOLM); });
+
+/* Each language has its own address, but switching keeps the chosen place. */
+function switchLanguage(lang) {
+  setLanguage(lang); showName(); render();
+  if (!state.forecast) load();
+}
+$('lang').addEventListener('click', (e) => {
+  e.preventDefault();
+  history.pushState(null, '', $('lang').href);
+  switchLanguage(t().switchLang);
+});
+addEventListener('popstate', () => switchLanguage(location.pathname.includes('/en/') ? 'en' : 'sv'));
+
+/* Keep the clock right, and fetch a new forecast every half hour or when the day changes. */
+function tick() {
+  if (document.hidden || !state.forecast) return;
+  if (state.shown === null) render();
+  if (state.day.over || Date.now() - state.loadedAt > 30 * 6e4) load();
+}
+setInterval(tick, 6e4);
+document.addEventListener('visibilitychange', tick);
+
+/* One quiet line on phones about the home screen. It never shows inside the installed app or after it was hidden. */
+const TIP_KEY = 'uvnu-tip-hidden';
+const phone = matchMedia('(max-width: 720px) and (pointer: coarse)').matches;
+const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const iphone = /iPhone|iPod/.test(navigator.userAgent) && !/FBAN|FBAV|Instagram/.test(navigator.userAgent);
+let installPrompt = null;
+
+function tipHidden() { try { return Boolean(localStorage.getItem(TIP_KEY)); } catch { return true; } }
+function hideTip() {
+  try { localStorage.setItem(TIP_KEY, '1'); } catch { /* private browsing */ }
+  drawTip();
+}
+function drawTip() {
+  const visible = phone && !installed && !tipHidden() && Boolean(iphone || installPrompt);
+  $('tip').hidden = !visible;
+  document.documentElement.classList.toggle('with-tip', visible);
+  $('tip-install').hidden = !installPrompt;
+  $('tip-install').textContent = t().install;
+  $('tip-ios').hidden = Boolean(installPrompt);
+  [$('tip-before').textContent, $('tip-after').textContent] = t().installIos;
+  $('tip-hide').setAttribute('aria-label', t().dismiss);
+}
+addEventListener('beforeinstallprompt', (e) => {
+  if (!phone) return;
+  e.preventDefault(); installPrompt = e; drawTip();
+});
+addEventListener('appinstalled', hideTip);
+$('tip-install').addEventListener('click', async () => {
+  const prompt = installPrompt;
+  await prompt.prompt();
+  await prompt.userChoice;
+  installPrompt = null; hideTip();
+});
+$('tip-hide').addEventListener('click', hideTip);
+
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register(new URL('sw.js', import.meta.url)).catch(console.error));
+
+new ResizeObserver(() => { if (state.day) drawChart(state.shown ?? state.day.hour); }).observe($('day'));
+setLanguage(state.lang);
+
+/* The old town pages forward here as uv.nu/#goteborg. */
+async function start() {
+  const slug = decodeURIComponent(location.hash.slice(1));
+  if (!slug) return show(STOCKHOLM);
+  const places = await loadPlaces().catch(() => []);
+  return show(places.find((p) => fold(p[0]).replace(/ /g, '-') === slug) || STOCKHOLM);
+}
+start();

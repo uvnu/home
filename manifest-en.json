@@ -1,0 +1,30 @@
+{
+  "id": "/",
+  "name": "uv.nu",
+  "short_name": "uv.nu",
+  "description": "See the UV index right now where you are. Search for a place in Sweden or anywhere in the world and see when you need sun protection, today and over the next seven days.",
+  "lang": "en",
+  "start_url": "/en/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ff9a3c",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

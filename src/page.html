@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-level="low">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="sv" href="https://uv.nu/">
+<link rel="alternate" hreflang="en" href="https://uv.nu/en/">
+<link rel="alternate" hreflang="x-default" href="https://uv.nu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="uv.nu">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="https://uv.nu/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{base}}icon.svg" type="image/svg+xml">
+<link rel="manifest" href="{{base}}{{manifest}}">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="uv.nu">
+<link rel="apple-touch-icon" href="{{base}}icon-180.png">
+<link rel="preload" href="{{base}}font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+<style>{{css}}</style>
+<script type="application/ld+json">{{ld}}</script>
+</head>
+<body data-level="low" aria-busy="true">
+<div class="site">
+  <header>
+    <a class="logo" href="{{home}}">uv.nu</a>
+    <div class="tools"><button class="locate" id="locate" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><span id="t-locate">{{locate}}</span></button>
+    <a class="flag" id="lang" href="{{other}}" hreflang="{{otherLang}}" lang="{{otherLang}}" aria-label="{{switchTo}}"></a></div>
+  </header>
+  <p class="notice" id="notice" role="status" hidden></p>
+  <main>
+    <section class="now">
+      <div class="number" id="number">–</div>
+      <div class="words">
+        <h1><span id="t-uv">{{uv}}</span> <span class="sr" id="place">Stockholm</span></h1>
+        <form class="search" role="search">
+          <label class="field"><input id="q" type="search" value="Stockholm" aria-label="{{searchLabel}}" placeholder="{{search}}" autocomplete="off" spellcheck="false" enterkeyhint="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></label>
+          <div class="results" id="results" hidden></div>
+        </form>
+        <div class="about">
+          <p class="advice" id="advice"><noscript>{{script}}</noscript></p>
+          <dl class="facts">
+            <div><dt id="when">{{now}}</dt><dd><span id="clock"></span><button type="button" id="reset" hidden>{{reset}}</button></dd></div>
+            <div><dt id="t-peak">{{peak}}</dt><dd id="peak"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="day" id="day">
+      <svg id="chart" aria-hidden="true"></svg>
+      <input id="hour" type="range" min="0" max="23" step="1">
+    </section>
+    <ol class="week" id="week"></ol>
+  </main>
+  <footer><a href="https://open-meteo.com/" id="t-credit">{{credit}}</a></footer>
+</div>
+<aside class="tip" id="tip" hidden>
+  <button type="button" id="tip-install"></button>
+  <p id="tip-ios"><span id="tip-before"></span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M8 10.5H5.5v10h13v-10H16"/></svg> <span id="tip-after"></span></p>
+  <button type="button" id="tip-hide">×</button>
+</aside>
+<script type="module" src="{{base}}app.js?v={{version}}"></script>
+</body>
+</html>
